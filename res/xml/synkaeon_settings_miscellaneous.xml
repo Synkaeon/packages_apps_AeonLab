@@ -106,11 +106,11 @@
             android:summary="@string/floating_rotation_button_summary"
             android:defaultValue="true" />
 
-        <!--<org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="notification_bubble_apps"
             android:title="@string/notification_bubble_apps_title"
             android:summary="@string/notification_bubble_apps_summary"
-            android:defaultValue="false" />-->
+            android:defaultValue="false" />
 
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="disable_flash_sms"
