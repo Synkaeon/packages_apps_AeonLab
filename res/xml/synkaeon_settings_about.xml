@@ -19,6 +19,17 @@
         android:title="@string/about_intro" />
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="about_logo_category">
+
+        <!-- Themed logo -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="synkaeon_themed_logo"
+            android:title="@string/themed_logo_title"
+            android:summary="@string/themed_logo_summary"
+            android:defaultValue="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="about_links_category">
 
         <!-- Changelog -->
