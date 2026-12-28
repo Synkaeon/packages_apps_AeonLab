@@ -238,5 +238,21 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.power_menu_actions);
+            new BaseSearchIndexProvider(R.xml.power_menu_actions) {
+
+                @Override
+                public List<String> getNonIndexableKeys(Context context) {
+                    List<String> keys = super.getNonIndexableKeys(context);
+
+                    if (!TelephonyUtils.isVoiceCapable(context)) {
+                        keys.add(GLOBAL_ACTION_KEY_EMERGENCY);
+                    }
+
+                    if (!UserHandle.MU_ENABLED || !UserManager.supportsMultipleUsers()) {
+                        keys.add(GLOBAL_ACTION_KEY_USERS);
+                    }
+
+                    return keys;
+                }
+            };
 }
