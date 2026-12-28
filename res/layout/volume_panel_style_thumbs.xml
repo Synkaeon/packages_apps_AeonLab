@@ -21,7 +21,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_stock"
                 style="@style/QsStylePreviewThumb" />
 
@@ -34,7 +34,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_expandable"
                 style="@style/QsStylePreviewThumb" />
 
@@ -47,7 +47,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_oneui"
                 style="@style/QsStylePreviewThumb" />
 
@@ -60,7 +60,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_myui"
                 style="@style/QsStylePreviewThumb" />
 
@@ -81,7 +81,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_coloros"
                 style="@style/QsStylePreviewThumb" />
 
@@ -94,7 +94,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_nothingos"
                 style="@style/QsStylePreviewThumb" />
 
@@ -107,7 +107,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_motorola"
                 style="@style/QsStylePreviewThumb" />
 
@@ -120,7 +120,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.VolumePanelPreviewView
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
                 android:id="@+id/volume_panel_thumb_plasma"
                 style="@style/QsStylePreviewThumb" />
 

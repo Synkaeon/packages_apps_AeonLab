@@ -8,13 +8,13 @@
     android:layout_height="wrap_content"
     style="@style/PreviewStageHost">
 
-    <org.evolution.settings.utils.PreviewStage
+    <org.synkaeon.settings.utils.PreviewStage
         android:layout_width="match_parent"
         android:layout_height="@dimen/preview_stage_height_compact"
         android:background="@android:color/black"
         app:previewBackdrop="wallpaper">
 
-        <org.evolution.settings.fragments.lockscreen.PulsePreviewView
+        <org.synkaeon.settings.fragments.lockscreen.PulsePreviewView
             android:id="@+id/pulse_preview"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -22,6 +22,6 @@
             android:contentDescription="@null"
             android:importantForAccessibility="no" />
 
-    </org.evolution.settings.utils.PreviewStage>
+    </org.synkaeon.settings.utils.PreviewStage>
 
 </FrameLayout>

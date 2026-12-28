@@ -9,7 +9,7 @@
     android:orientation="vertical"
     style="@style/PreviewStageHost">
 
-    <org.evolution.settings.utils.PreviewStage
+    <org.synkaeon.settings.utils.PreviewStage
         android:id="@+id/font_preview_stage"
         android:layout_width="match_parent"
         android:layout_height="@dimen/preview_stage_height_regular"
@@ -105,7 +105,7 @@
             android:layout_margin="@dimen/preview_stage_gap"
             android:text="@string/apply" />
 
-    </org.evolution.settings.utils.PreviewStage>
+    </org.synkaeon.settings.utils.PreviewStage>
 
     <HorizontalScrollView
         android:id="@+id/font_filter_scroll"

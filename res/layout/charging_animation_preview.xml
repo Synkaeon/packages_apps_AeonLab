@@ -9,24 +9,24 @@
     android:orientation="vertical"
     style="@style/PreviewStageHost">
 
-    <org.evolution.settings.utils.PreviewStage
+    <org.synkaeon.settings.utils.PreviewStage
         android:layout_width="match_parent"
         android:layout_height="@dimen/preview_stage_height_regular"
         android:background="@android:color/black">
 
-        <org.evolution.settings.utils.LockScreenPreviewLayer
+        <org.synkaeon.settings.utils.LockScreenPreviewLayer
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:importantForAccessibility="no">
 
-            <org.evolution.settings.fragments.lockscreen.ChargingPreviewView
+            <org.synkaeon.settings.fragments.lockscreen.ChargingPreviewView
                 android:id="@+id/charging_preview"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:contentDescription="@null"
                 android:importantForAccessibility="no" />
 
-        </org.evolution.settings.utils.LockScreenPreviewLayer>
+        </org.synkaeon.settings.utils.LockScreenPreviewLayer>
 
         <FrameLayout
             android:id="@+id/charging_plug_stage"
@@ -71,7 +71,7 @@
                 android:text="@string/charging_preview_mode_plug" />
         </LinearLayout>
 
-    </org.evolution.settings.utils.PreviewStage>
+    </org.synkaeon.settings.utils.PreviewStage>
 
     <HorizontalScrollView
         android:layout_width="match_parent"

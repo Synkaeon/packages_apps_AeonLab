@@ -21,7 +21,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_card"
                 style="@style/QsStylePreviewThumb" />
 
@@ -34,7 +34,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_coloros"
                 style="@style/QsStylePreviewThumb" />
 
@@ -47,7 +47,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_nothingos"
                 style="@style/QsStylePreviewThumb" />
 
@@ -60,7 +60,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_remix"
                 style="@style/QsStylePreviewThumb" />
 
@@ -82,7 +82,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_myui"
                 style="@style/QsStylePreviewThumb" />
 
@@ -95,7 +95,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_harmony"
                 style="@style/QsStylePreviewThumb" />
 
@@ -108,7 +108,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_oneui"
                 style="@style/QsStylePreviewThumb" />
 

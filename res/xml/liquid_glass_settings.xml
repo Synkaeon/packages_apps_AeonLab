@@ -19,14 +19,14 @@
         android:title="@string/liquid_glass_title">
 
         <!-- Liquid Glass -->
-        <org.evolution.settings.preferences.SecureSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
             android:key="liquid_glass"
             android:title="@string/liquid_glass_use_title"
             android:summary="@string/liquid_glass_use_summary"
             android:defaultValue="false" />
 
         <!-- Style -->
-        <org.evolution.settings.preferences.SecureSettingListPreference
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
             android:key="liquid_glass_style"
             android:title="@string/liquid_glass_style_title"
             android:summary="@string/liquid_glass_style_summary"
@@ -37,7 +37,7 @@
             android:defaultValue="0" />
 
         <!-- Refraction, only for the iOS style -->
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_refraction"
             android:title="@string/liquid_glass_refraction_title"
             android:summary="@string/liquid_glass_refraction_summary"
@@ -49,7 +49,7 @@
             android:defaultValue="60" />
 
         <!-- Slider colors, for the stock Quick Settings style -->
-        <org.evolution.settings.preferences.SecureSettingListPreference
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
             android:key="liquid_glass_slider_style"
             android:title="@string/liquid_glass_slider_style_title"
             android:summary="%s"
@@ -66,7 +66,7 @@
         android:title="@string/liquid_glass_shade_category">
 
         <!-- Dual tone shade -->
-        <org.evolution.settings.preferences.SecureSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
             android:key="liquid_glass_dual_tone"
             android:title="@string/liquid_glass_dual_tone_title"
             android:summary="@string/liquid_glass_dual_tone_summary"
@@ -79,7 +79,7 @@
         android:key="liquid_glass_look_category"
         android:title="@string/liquid_glass_look_category">
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_tint"
             android:title="@string/liquid_glass_tint_title"
             android:summary="@string/liquid_glass_tint_summary"
@@ -90,7 +90,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="0" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_highlight"
             android:title="@string/liquid_glass_highlight_title"
             android:summary="@string/liquid_glass_highlight_summary"
@@ -101,7 +101,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="100" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_qs_blur"
             android:title="@string/liquid_glass_qs_blur_title"
             android:summary="@string/liquid_glass_qs_blur_summary"
@@ -112,7 +112,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="100" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_qs_frost"
             android:title="@string/liquid_glass_qs_frost_title"
             android:summary="@string/liquid_glass_qs_frost_summary"
@@ -123,7 +123,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="100" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_qs_dim"
             android:title="@string/liquid_glass_qs_dim_title"
             android:summary="@string/liquid_glass_qs_dim_summary"
@@ -140,7 +140,7 @@
         android:key="liquid_glass_notif_category"
         android:title="@string/liquid_glass_notif_category">
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_blur"
             android:title="@string/liquid_glass_notif_blur_title"
             android:summary="@string/liquid_glass_notif_blur_summary"
@@ -151,7 +151,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="100" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_tint"
             android:title="@string/liquid_glass_notif_tint_title"
             android:summary="@string/liquid_glass_notif_tint_summary"
@@ -162,7 +162,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="0" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_header_size"
             android:title="@string/liquid_glass_notif_header_size_title"
             android:summary="@string/liquid_glass_notif_header_size_summary"
@@ -173,7 +173,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="100" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_header_weight"
             android:title="@string/liquid_glass_notif_header_weight_title"
             android:summary="@string/liquid_glass_notif_header_weight_summary"
@@ -183,7 +183,7 @@
             android:dependency="liquid_glass"
             android:defaultValue="650" />
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_notif_title_weight"
             android:title="@string/liquid_glass_notif_title_weight_title"
             android:summary="@string/liquid_glass_notif_title_weight_summary"
@@ -199,7 +199,7 @@
         android:key="liquid_glass_lock_category"
         android:title="@string/liquid_glass_lock_category">
 
-        <org.evolution.settings.preferences.SecureSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
             android:key="liquid_glass_lock_blur"
             android:title="@string/liquid_glass_lock_blur_title"
             android:summary="@string/liquid_glass_lock_blur_summary"
@@ -216,13 +216,13 @@
         android:key="blur_edge_category"
         android:title="@string/blur_edge_category">
 
-        <org.evolution.settings.preferences.GlobalSettingSwitchPreference
+        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
             android:key="ax_blur_rim_enabled"
             android:title="@string/blur_edge_title"
             android:summary="@string/blur_edge_summary"
             android:defaultValue="false" />
 
-        <org.evolution.settings.preferences.GlobalSettingListPreference
+        <org.synkaeon.settings.preferences.GlobalSettingListPreference
             android:key="ax_blur_rim_style"
             android:title="@string/blur_edge_style_title"
             android:summary="%s"
@@ -232,7 +232,7 @@
             android:dependency="ax_blur_rim_enabled"
             android:defaultValue="0" />
 
-        <org.evolution.settings.preferences.GlobalSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_strength"
             android:title="@string/blur_edge_strength_title"
             android:max="100"
@@ -242,7 +242,7 @@
             android:dependency="ax_blur_rim_enabled"
             android:defaultValue="100" />
 
-        <org.evolution.settings.preferences.GlobalSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_light_angle"
             android:title="@string/blur_edge_angle_title"
             android:summary="@string/blur_edge_angle_summary"
@@ -253,13 +253,13 @@
             android:dependency="ax_blur_rim_enabled"
             android:defaultValue="131" />
 
-        <org.evolution.settings.preferences.GlobalSettingSwitchPreference
+        <org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
             android:key="ax_blur_tint_override_enabled"
             android:title="@string/blur_tint_title"
             android:summary="@string/blur_tint_summary"
             android:defaultValue="false" />
 
-        <org.evolution.settings.preferences.GlobalSettingListPreference
+        <org.synkaeon.settings.preferences.GlobalSettingListPreference
             android:key="ax_blur_tint_override_mode"
             android:title="@string/blur_tint_color_title"
             android:summary="%s"
@@ -269,7 +269,7 @@
             android:dependency="ax_blur_tint_override_enabled"
             android:defaultValue="0" />
 
-        <org.evolution.settings.preferences.GlobalSettingSeekBarPreference
+        <org.synkaeon.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_tint_override_alpha"
             android:title="@string/blur_tint_strength_title"
             android:max="100"
@@ -286,7 +286,7 @@
         android:title="@string/liquid_glass_tab_bars_category">
 
         <!-- Glass tab bars -->
-        <org.evolution.settings.preferences.SecureSettingSwitchPreference
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
             android:key="liquid_glass_tab_bars"
             android:title="@string/liquid_glass_tab_bars_title"
             android:summary="@string/liquid_glass_tab_bars_summary"
@@ -298,7 +298,7 @@
             android:title="@string/liquid_glass_tab_bars_apps_title"
             android:summary="@string/liquid_glass_tab_bars_apps_summary"
             android:dependency="liquid_glass_tab_bars"
-            android:fragment="org.evolution.settings.fragments.themes.LiquidGlassTabBarApps" />
+            android:fragment="org.synkaeon.settings.fragments.themes.LiquidGlassTabBarApps" />
 
     </PreferenceCategory>
 

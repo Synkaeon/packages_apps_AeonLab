@@ -15,7 +15,7 @@
     android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
     android:paddingBottom="12dp">
 
-    <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+    <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
         android:id="@+id/qs_look_thumb"
         android:layout_width="64dp"
         android:layout_height="52dp" />

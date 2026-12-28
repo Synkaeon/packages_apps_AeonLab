@@ -21,7 +21,7 @@
         android:summary="@string/edge_light_summary"
         android:defaultValue="false" />
 
-    <org.evolution.settings.preferences.SystemSettingListPreference
+    <org.synkaeon.settings.preferences.SystemSettingListPreference
         android:key="edge_light_display_mode"
         android:title="@string/edge_light_display_mode_title"
         android:entries="@array/edge_light_display_mode_entries"
@@ -30,14 +30,14 @@
         android:defaultValue="0"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSwitchPreference
+    <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
         android:key="edge_light_trigger_unlock_only"
         android:title="@string/edge_light_trigger_unlock_only_title"
         android:summary="@string/edge_light_trigger_unlock_only_description"
         android:defaultValue="false"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_pulse_count"
         android:title="@string/edge_light_pulse_count_title"
         android:summary="@string/edge_light_pulse_count_summary"
@@ -48,7 +48,7 @@
         settings:units=""
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_stroke_width"
         android:title="@string/edge_light_stroke_width_title"
         android:summary="@string/edge_light_stroke_width_summary"
@@ -59,7 +59,7 @@
         settings:units="dp"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_spread"
         android:title="@string/edge_light_spread_title"
         android:summary="@string/edge_light_spread_summary"
@@ -70,7 +70,7 @@
         settings:units="%"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_intensity"
         android:title="@string/edge_light_intensity_title"
         android:summary="@string/edge_light_intensity_summary"
@@ -81,7 +81,7 @@
         settings:units="%"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingListPreference
+    <org.synkaeon.settings.preferences.SystemSettingListPreference
         android:key="edge_light_color_mode"
         android:title="@string/edge_light_color_mode_title"
         android:entries="@array/edge_light_color_mode_entries"
@@ -90,7 +90,7 @@
         android:defaultValue="accent"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingListPreference
+    <org.synkaeon.settings.preferences.SystemSettingListPreference
         android:key="edge_light_style"
         android:title="@string/edge_light_style_title"
         android:entries="@array/edge_light_style_entries"
@@ -99,7 +99,7 @@
         android:defaultValue="default"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingListPreference
+    <org.synkaeon.settings.preferences.SystemSettingListPreference
         android:key="edge_light_animation_effect"
         android:title="@string/edge_light_animation_effect_title"
         android:entries="@array/edge_light_animation_entries"
@@ -108,7 +108,7 @@
         android:defaultValue="none"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_animation_speed"
         android:title="@string/edge_light_animation_speed_title"
         android:summary="@string/edge_light_animation_speed_summary"
@@ -119,7 +119,7 @@
         settings:units="%"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_design_length"
         android:title="@string/edge_light_design_length_title"
         android:summary="@string/edge_light_design_length_summary"
@@ -130,7 +130,7 @@
         settings:units="%"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_design_size"
         android:title="@string/edge_light_design_size_title"
         android:summary="@string/edge_light_design_size_summary"
@@ -141,7 +141,7 @@
         settings:units="%"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_design_density"
         android:title="@string/edge_light_design_density_title"
         android:summary="@string/edge_light_design_density_summary"
@@ -152,7 +152,7 @@
         settings:units="%"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.SystemSettingListPreference
+    <org.synkaeon.settings.preferences.SystemSettingListPreference
         android:key="edge_light_animation_direction"
         android:title="@string/edge_light_animation_direction_title"
         android:entries="@array/edge_light_direction_entries"
@@ -161,7 +161,7 @@
         android:defaultValue="0"
         android:dependency="edge_light_enabled" />
 
-    <org.evolution.settings.preferences.colorpicker.SystemSettingColorPickerPreference
+    <org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference
         android:key="edge_light_custom_color"
         android:title="@string/custom_color"
         android:defaultValue="0xFFFFFFFF"

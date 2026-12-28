@@ -21,7 +21,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.LiquidGlassPreviewView
+            <org.synkaeon.settings.fragments.themes.LiquidGlassPreviewView
                 android:id="@+id/liquid_glass_thumb_ios"
                 style="@style/QsStylePreviewThumb" />
 
@@ -34,7 +34,7 @@
         <LinearLayout
             style="@style/QsStylePreviewThumbItem">
 
-            <org.evolution.settings.fragments.themes.LiquidGlassPreviewView
+            <org.synkaeon.settings.fragments.themes.LiquidGlassPreviewView
                 android:id="@+id/liquid_glass_thumb_coloros"
                 style="@style/QsStylePreviewThumb" />
 

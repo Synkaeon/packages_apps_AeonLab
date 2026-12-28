@@ -8,14 +8,14 @@
     android:layout_height="wrap_content"
     style="@style/PreviewStageHost">
 
-    <org.evolution.settings.utils.PreviewStage
+    <org.synkaeon.settings.utils.PreviewStage
         android:layout_width="match_parent"
         android:layout_height="@dimen/preview_stage_height_tall">
 
-        <org.evolution.settings.fragments.quicksettings.QsStylePreviewView
+        <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
             android:id="@+id/qs_style_preview"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-    </org.evolution.settings.utils.PreviewStage>
+    </org.synkaeon.settings.utils.PreviewStage>
 </FrameLayout>
