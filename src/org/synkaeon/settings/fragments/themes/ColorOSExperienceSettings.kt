@@ -93,7 +93,6 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
             Part("cos_volume"),
             Part("cos_mobile_icons"),
             Part("cos_lockscreen_glass"),
-            Part("cos_shade"),
         )
     }
 

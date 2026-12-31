@@ -28,15 +28,10 @@ import org.synkaeon.settings.widget.StyleThumbs;
 
 import java.util.ArrayList;
 
-import kotlin.Unit;
-
-import org.synkaeon.settings.preferences.ComposePickerDialogKt;
-
 @SearchIndexable
 public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         Preference.OnPreferenceChangeListener {
 
-    private static final String KEY_COS_MASTER = "cos_experience";
     private static final String KEY_COS_SHADE = "cos_shade";
     private static final String KEY_QS_COLOROS_MEDIA_ART_FILL = "qs_coloros_media_art_fill";
     private static final String KEY_QS_NOTHING_COLOR_STYLE = "qs_nothing_color_style";
@@ -57,6 +52,7 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     private ListPreference mQsPanelStyle;
     private QsStylePreviewView mQsStylePreview;
     private final QsStylePreviewView[] mQsStyleThumbs = new QsStylePreviewView[8];
+    private Preference mQsColorOSGlass;
     private Preference mQsColorOSMediaArtFill;
     private Preference mQsNothingColorStyle;
     private Preference mQsRemixStyle;
@@ -73,6 +69,7 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         mQsPanelStyle = findPreference(KEY_QS_PANEL_STYLE);
         mQsPanelStyle.setOnPreferenceChangeListener(this);
         mQsTileShape = findPreference(KEY_QS_TILE_SHAPE);
+        mQsColorOSGlass = findPreference(KEY_COS_SHADE);
         mQsColorOSMediaArtFill = findPreference(KEY_QS_COLOROS_MEDIA_ART_FILL);
         mQsNothingColorStyle = findPreference(KEY_QS_NOTHING_COLOR_STYLE);
         mQsNothingColorStyle.setOnPreferenceChangeListener(this);
@@ -240,6 +237,9 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         if (mQsTileShape != null) {
             mQsTileShape.setVisible(panelStyle == PANEL_STYLE_AOSP);
         }
+        if (mQsColorOSGlass != null) {
+            mQsColorOSGlass.setVisible(isColorOS);
+        }
         if (mQsColorOSMediaArtFill != null) {
             mQsColorOSMediaArtFill.setVisible(isColorOS);
         }
@@ -258,48 +258,12 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
             final int value = Integer.parseInt((String) newValue);
             updatePanelStylePrefs(value);
             updatePanelStylePreview(value);
-            if (value == PANEL_STYLE_COLOROS) {
-                offerColorOSShade();
-            }
             return true;
         } else if (preference == mQsNothingColorStyle) {
             updatePanelStylePreviewColors(Integer.parseInt((String) newValue));
             return true;
         }
         return false;
-    }
-
-    /**
-     * The ColorOS panel is drawn on any shade, and the ColorOS shade is a part of the COS
-     * experience of its own. Offer it the first time the panel is picked, while neither it nor the
-     * master switch has been set, and keep the answer, so it is asked once.
-     */
-    private void offerColorOSShade() {
-        final ContentResolver resolver = getContext().getContentResolver();
-        if (Settings.Secure.getStringForUser(resolver, KEY_COS_SHADE,
-                UserHandle.USER_CURRENT) != null
-                || Settings.Secure.getStringForUser(resolver, KEY_COS_MASTER,
-                        UserHandle.USER_CURRENT) != null) {
-            return;
-        }
-        ComposePickerDialogKt.showChoiceDialog(getContext(),
-                getString(R.string.qs_panel_style_coloros_shade_title),
-                getString(R.string.qs_panel_style_coloros_shade_message),
-                getString(R.string.qs_panel_style_coloros_shade_use),
-                getString(R.string.systemui_restart_not_now),
-                () -> {
-                    setColorOSShade(resolver, true);
-                    return Unit.INSTANCE;
-                },
-                () -> {
-                    setColorOSShade(resolver, false);
-                    return Unit.INSTANCE;
-                });
-    }
-
-    private static void setColorOSShade(ContentResolver resolver, boolean on) {
-        Settings.Secure.putIntForUser(resolver, KEY_COS_SHADE, on ? 1 : 0,
-                UserHandle.USER_CURRENT);
     }
 
     @Override

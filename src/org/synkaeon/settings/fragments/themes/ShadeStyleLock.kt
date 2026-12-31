@@ -17,7 +17,6 @@ import com.android.settings.R
  * Liquid Glass, which follows the shade blur; without blur, and otherwise, the shade style.
  */
 object ShadeStyleLock {
-    private const val KEY_COS_MASTER = "cos_experience"
     private const val KEY_COS_SHADE = "cos_shade"
     private const val KEY_LIQUID_GLASS = "liquid_glass"
     private const val KEY_SHADE_BLUR = "qs_blur_enabled"
@@ -56,9 +55,8 @@ object ShadeStyleLock {
         ) {
             return false
         }
-        // The Shade part follows the master switch until it is set, and is off until either is.
-        val all = Settings.Secure.getInt(resolver, KEY_COS_MASTER, 0)
-        return Settings.Secure.getInt(resolver, KEY_COS_SHADE, all) == 1
+        // The Shade part is off until its own switch is on.
+        return Settings.Secure.getInt(resolver, KEY_COS_SHADE, 0) == 1
     }
 
     // Liquid Glass is off without the shade blur, whatever surface asks.
