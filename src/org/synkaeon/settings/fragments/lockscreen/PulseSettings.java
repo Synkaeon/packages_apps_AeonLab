@@ -221,8 +221,8 @@ public class PulseSettings extends SettingsPreferenceFragment implements
     private boolean willShowOnMediaPlayer() {
         return Settings.Secure.getIntForUser(
                 getContentResolver(),
-                KEY_PULSE_SHOW_ON_MEDIA_PLAYER,
-                UserHandle.USER_CURRENT, 0) == 1;
+                KEY_PULSE_SHOW_ON_MEDIA_PLAYER, 0,
+                UserHandle.USER_CURRENT) == 1;
     }
 
 
