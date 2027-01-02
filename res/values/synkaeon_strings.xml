@@ -2308,6 +2308,15 @@
     <string name="system_style_state_left_out">Stays as you have it</string>
     <!-- A part that the chosen style does not have -->
     <string name="system_style_state_none">Only with ColorOS</string>
+    <string name="settings_look_title">Settings look</string>
+    <string name="keywords_settings_look">theme, design, cards, rows, corners, HyperOS, One UI, ColorOS</string>
+    <string name="settings_look_gray_title">Neutral gray background</string>
+    <string name="settings_look_gray_summary">Gray, black and white as in the chosen look, instead of the colors of the wallpaper. Switches and buttons keep their color.</string>
+    <string name="keywords_settings_look_gray">black, AMOLED, color, wallpaper</string>
+    <string name="settings_look_first_page_category">First page</string>
+    <string name="settings_home_rows_title">More on the first page</string>
+    <string name="settings_home_rows_summary">Wi\u2011Fi and Bluetooth with their state, home screen and lock screen</string>
+    <string name="keywords_settings_home_rows">homepage, shortcuts, launcher, lock screen</string>
     <string name="system_style_footer">A style works at once, without a restart. The network speed only changes its look and is not turned on. The clock of the lock screen, sounds, colors and Liquid Glass stay as they are.</string>
 
     <!-- Lock screen editor: one screen with a picture of the lock screen and tabs for its parts. Header of its two options -->

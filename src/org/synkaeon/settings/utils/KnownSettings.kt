@@ -48,6 +48,7 @@ object KnownSettings {
         R.xml.pulse_settings,
         R.xml.qs_header_image_settings,
         R.xml.qs_layout_settings,
+        R.xml.settings_look_settings,
         R.xml.smart_pixels,
         R.xml.spoofing,
         R.xml.status_bar_clock,

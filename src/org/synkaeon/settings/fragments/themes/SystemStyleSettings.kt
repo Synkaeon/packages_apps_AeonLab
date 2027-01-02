@@ -6,6 +6,7 @@
 package org.synkaeon.settings.fragments.themes
 
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
@@ -16,6 +17,9 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.look.SettingsLook
+import com.android.settingslib.look.SettingsLookChoice
+import com.android.settingslib.look.SettingsLookController
 import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.widget.LayoutPreference
 import kotlinx.coroutines.Dispatchers
@@ -114,7 +118,10 @@ class SystemStyleSettings : SettingsPreferenceFragment() {
             } finally {
                 busy = false
             }
-            if (isAdded) update()
+            if (!isAdded) return@launch
+            update()
+            // The pages of Settings follow the style too.
+            SettingsLookController.refreshAll()
         }
     }
 
@@ -122,6 +129,7 @@ class SystemStyleSettings : SettingsPreferenceFragment() {
         val style = styles.current
         for ((of, thumb) in thumbs) StyleThumbs.setSelected(thumb, of == style)
         undo.isVisible = style != SystemStyle.STOCK
+        updateSettingsLook()
         for ((part, row) in rows) {
             val state = styles.stateOf(part)
             if (style != SystemStyle.STOCK && part.supports(style)) {
@@ -140,12 +148,23 @@ class SystemStyleSettings : SettingsPreferenceFragment() {
         }
     }
 
+    private fun updateSettingsLook() {
+        val resolver = requireContext().contentResolver
+        val read = { key: String, default: Int -> Settings.Secure.getInt(resolver, key, default) }
+        findPreference<Preference>(KEY_SETTINGS_LOOK)?.summary = SettingsLookSettings.describe(
+            requireContext(),
+            read(SettingsLook.SETTING, SettingsLook.FOLLOW),
+            SettingsLookChoice.read(read).look,
+        )
+    }
+
     override fun getMetricsCategory(): Int = MetricsEvent.AEONLAB
 
     companion object {
         private const val KEY_THUMBS = "system_style_thumbs"
         private const val KEY_UNDO = "system_style_undo"
         private const val KEY_PARTS = "system_style_parts"
+        private const val KEY_SETTINGS_LOOK = "settings_look_page"
         private const val STATE_TICKED = "ticked"
 
         private val THUMBS = mapOf(

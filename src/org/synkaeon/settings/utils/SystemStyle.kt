@@ -117,13 +117,15 @@ enum class StylePart(
 
 /**
  * A part that came with the system style. Its [setting] is the value of a [SystemStyle], and while
- * it is not set or [FOLLOW], SystemUI takes the style of the system. So a style writes nothing here.
+ * it is not set or [FOLLOW], SystemUI or Settings takes the style of the system. So a style writes
+ * nothing here.
  */
 enum class NewStylePart(val setting: String, @StringRes val title: Int) {
     NOTIFICATION_CARDS("notification_card_style", R.string.system_style_part_notification_cards),
     HEADS_UP("heads_up_card_style", R.string.system_style_part_heads_up),
     TOAST("toast_style", R.string.system_style_part_toast),
-    POWER_MENU("power_menu_style", R.string.power_menu_title);
+    POWER_MENU("power_menu_style", R.string.power_menu_title),
+    SETTINGS_LOOK("settings_look", R.string.settings_look_title);
 
     val key: SettingKey
         get() = SettingKey.secure(setting)

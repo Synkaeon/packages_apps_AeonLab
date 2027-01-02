@@ -26,6 +26,7 @@ import androidx.core.view.children
 import androidx.graphics.shapes.toPath
 import androidx.recyclerview.widget.RecyclerView
 import com.android.settingslib.widget.theme.R as ThemeR
+import org.synkaeon.settings.widget.ExpressiveContainerDrawable.Companion.cardCorner
 
 /**
  * A card in the colour of a category, with the category's shape cut off at its end. The corners
@@ -41,7 +42,8 @@ class CategoryCardView @JvmOverloads constructor(
     private val drawn = Path()
     private var shape: Path? = null
     private var container: ColorDrawable? = null
-    private val radius = SpringValue(REST_RADIUS) { invalidateOutline() }
+    private val restRadius = context.cardCorner(REST_RADIUS) / density
+    private val radius = SpringValue(restRadius) { invalidateOutline() }
     private val turn = SpringValue(0f) { invalidate() }
     private val pressScale = SpringValue(1f) { scaleX = it; scaleY = it }
 
@@ -83,7 +85,7 @@ class CategoryCardView @JvmOverloads constructor(
 
     override fun setPressed(pressed: Boolean) {
         super.setPressed(pressed)
-        radius.animateTo(if (pressed) PRESSED_RADIUS else REST_RADIUS)
+        radius.animateTo(if (pressed) minOf(PRESSED_RADIUS, restRadius) else restRadius)
         turn.animateTo(if (pressed) 1f else 0f)
         pressScale.animateTo(if (pressed) PRESSED_SCALE else 1f)
     }

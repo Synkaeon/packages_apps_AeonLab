@@ -66,6 +66,13 @@
             android:entryValues="@array/system_style_part_values"
             android:defaultValue="-1" />
 
+        <!-- Has a page with a preview. The summary is set in the fragment. -->
+        <Preference
+            android:key="settings_look_page"
+            android:title="@string/settings_look_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.SettingsLookSettings"
+            settings:searchable="false" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Not part of a style, as they restart apps -->
