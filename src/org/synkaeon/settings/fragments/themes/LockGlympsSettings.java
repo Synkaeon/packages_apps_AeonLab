@@ -42,7 +42,6 @@ import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.preferences.WallpaperPreviewPreference;
-import org.synkaeon.settings.utils.SystemUtils;
 
 @SearchIndexable
 public class LockGlympsSettings extends SettingsPreferenceFragment
@@ -101,10 +100,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         mSourcePreference = findPreference(KEY_SOURCE);
         if (mSourcePreference != null) {
             mSourcePreference.setOnPreferenceChangeListener(this);
-            String currentSource = mSourcePreference.getValue();
-            if (currentSource != null) {
-                updateSourceDependentPrefs(currentSource);
-            }
         }
 
         mWallpaperTargetPreference = findPreference(KEY_WALLPAPER_TARGET);
@@ -115,10 +110,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         mChangeOnPreference = findPreference(KEY_CHANGE_ON);
         if (mChangeOnPreference != null) {
             mChangeOnPreference.setOnPreferenceChangeListener(this);
-            String currentMode = mChangeOnPreference.getValue();
-            if (currentMode != null) {
-                updateTimerVisibility(currentMode);
-            }
         }
         
         mTimerIntervalPreference = findPreference(KEY_TIMER_INTERVAL);
@@ -154,6 +145,14 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
                 return true;
             });
         }
+
+        // Needs all of the preferences above
+        if (mSourcePreference != null && mSourcePreference.getValue() != null) {
+            updateSourceDependentPrefs(mSourcePreference.getValue());
+        }
+        if (mChangeOnPreference != null && mChangeOnPreference.getValue() != null) {
+            updateTimerVisibility(mChangeOnPreference.getValue());
+        }
     }
 
     @Override
@@ -176,25 +175,21 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
                 context.stopService(serviceIntent);
             }
 
-            SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_SOURCE.equals(key)) {
             updateSourceDependentPrefs((String) newValue);
             notifyServiceToRefresh(context);
-            SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_WALLPAPER_TARGET.equals(key)) {
             notifyServiceToRefresh(context);
             schedulePreviewRefresh();
-            SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_CHANGE_ON.equals(key)) {
             updateTimerVisibility((String) newValue);
             notifyServiceToRefresh(context);
-            SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_TIMER_INTERVAL.equals(key)) {
@@ -388,8 +383,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
                 android.widget.Toast.makeText(context,
                     R.string.lock_glymps_cache_cleared,
                     android.widget.Toast.LENGTH_SHORT).show();
-
-                SystemUtils.showSystemUiRestartDialog(context);
             });
     }
 
