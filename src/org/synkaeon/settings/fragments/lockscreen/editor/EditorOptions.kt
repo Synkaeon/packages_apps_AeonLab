@@ -147,6 +147,11 @@ object EditorOptions {
     )
 
     val NOTIFICATIONS = listOf<EditorOption>(
+        EditorOption.Choice(
+            SettingKey.secure("lockscreen_notification_layout"),
+            R.string.lockscreen_notification_layout_title,
+            R.array.lockscreen_notification_layout_entries,
+            R.array.lockscreen_notification_layout_values),
         EditorOption.Toggle(
             SettingKey.secure("notification_row_transparency_lockscreen"),
             R.string.notification_row_transparency_lockscreen_title,
@@ -154,6 +159,12 @@ object EditorOptions {
     )
 
     val AOD = listOf<EditorOption>(
+        EditorOption.Choice(
+            SettingKey.secure("doze_always_on_show_mode"), R.string.aod_show_mode_title,
+            R.array.aod_show_mode_entries, R.array.aod_show_mode_values),
+        EditorOption.Toggle(
+            SettingKey.secure("aod_clock_color"), R.string.aod_clock_color_title,
+            R.string.aod_clock_color_summary) { hasOurClock() },
         EditorOption.Toggle(
             SettingKey.secure("doze_always_on_wallpaper_enabled"),
             R.string.ambient_wallpaper_title, R.string.doze_always_on_wallpaper_summary),
