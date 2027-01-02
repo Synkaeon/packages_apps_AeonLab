@@ -5,13 +5,10 @@
 
 package org.synkaeon.settings.utils
 
-import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.res.XmlResourceParser
 import android.os.Build
-import android.os.SystemProperties
-import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
 import com.android.settings.R
@@ -42,24 +39,17 @@ object AeonLabBackupManager {
     const val PREF_LAST_RESTORE_TIME = "last_restore_time"
     const val PREF_LAST_RESTORE_COUNT = "last_restore_count"
 
-    private const val NS_SYSTEM = "system"
-    private const val NS_SECURE = "secure"
-    private const val NS_GLOBAL = "global"
-    private const val NS_LINEAGE_SYSTEM = "lineage_system"
-    private const val NS_LINEAGE_SECURE = "lineage_secure"
-    private const val NS_SYSPROP = "sysprop"
+    private val NAMESPACES = SettingTable.entries.map { it.id }
 
     private const val CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode"
     private const val CLOCK_COLOR_STEP_DONE = "lock_screen_custom_clock_color_step_done"
 
-    private val NAMESPACES = listOf(
-        NS_SYSTEM,
-        NS_SECURE,
-        NS_GLOBAL,
-        NS_LINEAGE_SYSTEM,
-        NS_LINEAGE_SECURE,
-        NS_SYSPROP,
-    )
+    private val NS_SYSTEM = SettingTable.SYSTEM.id
+    private val NS_SECURE = SettingTable.SECURE.id
+    private val NS_GLOBAL = SettingTable.GLOBAL.id
+    private val NS_LINEAGE_SYSTEM = SettingTable.LINEAGE_SYSTEM.id
+    private val NS_LINEAGE_SECURE = SettingTable.LINEAGE_SECURE.id
+    private val NS_SYSPROP = SettingTable.PROPERTY.id
 
     /** Aeon Lab XML preference screens parsed dynamically to discover keys and namespaces. */
     private val AEONLAB_XML_RES = intArrayOf(
@@ -319,15 +309,10 @@ object AeonLabBackupManager {
         }
     }
 
-    private fun namespaceForTag(tag: String): String? = when {
-        "LineageSecureSetting" in tag -> NS_LINEAGE_SECURE
-        "LineageSystemSetting" in tag -> NS_LINEAGE_SYSTEM
-        "GlobalSetting" in tag -> NS_GLOBAL
-        "SecureSetting" in tag -> NS_SECURE
-        "SystemSetting" in tag -> NS_SYSTEM
-        "SystemProperty" in tag -> NS_SYSPROP
-        else -> null
-    }
+    private fun namespaceForTag(tag: String): String? = SettingTable.ofTag(tag)?.id
+
+    private fun keyOf(ns: String, name: String) =
+        SettingKey(SettingTable.entries.first { it.id == ns }, name)
 
     private fun readKeyAttribute(context: Context, parser: XmlResourceParser): String? {
         val resId = parser.getAttributeResourceValue(ANDROID_NS, "key", 0)
@@ -343,7 +328,7 @@ object AeonLabBackupManager {
     }
 
     fun export(context: Context, includeSpoofing: Boolean): ExportResult {
-        val resolver = context.contentResolver
+        val store = DeviceSettingStore(context)
         val knownKeys = collectKnownKeys(context)
         val settingsObj = JSONObject()
         var total = 0
@@ -353,7 +338,7 @@ object AeonLabBackupManager {
             val nsObj = JSONObject()
             for (key in keys.sorted()) {
                 if (!includeSpoofing && isSpoofingKey(key)) continue
-                val value = readSetting(resolver, ns, key) ?: continue
+                val value = store[keyOf(ns, key)] ?: continue
                 nsObj.put(key, value)
                 total++
             }
@@ -445,19 +430,19 @@ object AeonLabBackupManager {
     }
 
     fun restore(context: Context, backup: ParsedBackup): RestoreResult {
-        val resolver = context.contentResolver
+        val store = DeviceSettingStore(context)
         val knownKeys = collectKnownKeys(context)
         var restored = 0
         var failed = 0
 
         keepWhiteOfOldBackup(backup.entries[NS_SECURE].orEmpty())?.let {
-            writeSetting(resolver, NS_SECURE, it, "default")
+            store.put(keyOf(NS_SECURE, it), "default")
         }
         for ((ns, values) in backup.entries) {
             val allowlist = knownKeys[ns].orEmpty()
             for ((key, value) in values) {
                 if (key !in allowlist || key in EXCLUDED_KEYS) continue
-                if (writeSetting(resolver, ns, key, value)) {
+                if (store.put(keyOf(ns, key), value)) {
                     restored++
                 } else {
                     failed++
@@ -492,56 +477,5 @@ object AeonLabBackupManager {
                 Log.w(TAG, "Cannot start Wallpaper Glymps", e)
             }
         }
-    }
-
-    private fun readSetting(resolver: ContentResolver, ns: String, key: String): String? =
-        try {
-            when (ns) {
-                NS_SYSTEM -> Settings.System.getStringForUser(
-                    resolver, key, UserHandle.USER_CURRENT)
-                NS_SECURE -> Settings.Secure.getStringForUser(
-                    resolver, key, UserHandle.USER_CURRENT)
-                NS_GLOBAL -> Settings.Global.getString(resolver, key)
-                NS_LINEAGE_SYSTEM -> LineageSettings.System.getStringForUser(
-                    resolver, key, UserHandle.USER_CURRENT)
-                NS_LINEAGE_SECURE -> LineageSettings.Secure.getStringForUser(
-                    resolver, key, UserHandle.USER_CURRENT)
-                NS_SYSPROP -> SystemProperties.get(key, "").takeIf { it.isNotEmpty() }
-                else -> null
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to read $ns/$key", e)
-            null
-        }
-
-    private fun writeSetting(
-        resolver: ContentResolver,
-        ns: String,
-        key: String,
-        value: String,
-    ): Boolean = try {
-        when (ns) {
-            NS_SYSTEM -> Settings.System.putStringForUser(
-                resolver, key, value, UserHandle.USER_CURRENT)
-            NS_SECURE -> Settings.Secure.putStringForUser(
-                resolver, key, value, UserHandle.USER_CURRENT)
-            NS_GLOBAL -> Settings.Global.putString(resolver, key, value)
-            NS_LINEAGE_SYSTEM -> LineageSettings.System.putStringForUser(
-                resolver, key, value, UserHandle.USER_CURRENT)
-            NS_LINEAGE_SECURE -> LineageSettings.Secure.putStringForUser(
-                resolver, key, value, UserHandle.USER_CURRENT)
-            NS_SYSPROP -> {
-                if (!key.startsWith("persist.sys.")) {
-                    false
-                } else {
-                    SystemProperties.set(key, value)
-                    true
-                }
-            }
-            else -> false
-        }
-    } catch (e: Exception) {
-        Log.w(TAG, "Failed to restore $ns/$key", e)
-        false
     }
 }
