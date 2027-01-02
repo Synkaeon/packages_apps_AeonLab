@@ -148,7 +148,7 @@ class ShortcutStylePreviewView(context: Context, attrs: AttributeSet?) : View(co
         val LOOKS =
             mapOf(
                 1 to Look(48f, 0x4D808080, hasOutline = true),
-                2 to Look(56f, 0x4D000000),
+                2 to Look(50f, 0x4D000000),
                 3 to Look(48f, Color.TRANSPARENT),
             )
 
