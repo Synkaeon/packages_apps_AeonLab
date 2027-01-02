@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.UserHandle;
 import android.provider.Settings;
 
 import androidx.preference.ListPreference;
@@ -156,6 +157,19 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         }
     }
 
+    /** Stores the switch first, since the service reads it when it starts. */
+    static void setEnabled(Context context, boolean enabled) {
+        Settings.System.putIntForUser(context.getContentResolver(), KEY_ENABLE, enabled ? 1 : 0,
+                UserHandle.USER_CURRENT);
+        final Intent serviceIntent = new Intent().setClassName("com.android.systemui",
+                "com.android.systemui.lockglymps.LockGlympsService");
+        if (enabled) {
+            context.startService(serviceIntent);
+        } else {
+            context.stopService(serviceIntent);
+        }
+    }
+
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         Context context = getActivity();
@@ -164,18 +178,7 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         String key = preference.getKey();
 
         if (KEY_ENABLE.equals(key)) {
-            boolean enabled = (Boolean) newValue;
-
-            Intent serviceIntent = new Intent();
-            serviceIntent.setClassName("com.android.systemui",
-                "com.android.systemui.lockglymps.LockGlympsService");
-
-            if (enabled) {
-                context.startService(serviceIntent);
-            } else {
-                context.stopService(serviceIntent);
-            }
-
+            setEnabled(context, (Boolean) newValue);
             SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
