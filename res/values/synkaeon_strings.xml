@@ -1030,6 +1030,21 @@
     <!-- Notifications -->
     <string name="notifications_heads_up_title">Heads up</string>
     <string name="notifications_interface_category">Interface</string>
+
+    <!-- Look of notifications, heads-ups and toasts -->
+    <string name="notification_look_category">Look</string>
+    <string name="notification_card_style_title">Notification cards</string>
+    <string name="heads_up_card_style_title">Heads-up notifications</string>
+    <string name="toast_style_title">Toasts</string>
+    <string name="notification_look_follow">Follow the system style</string>
+    <!-- Summary of a look that follows the style of the whole system; %1$s is that style -->
+    <string name="notification_look_follow_summary">Follows the system style (%1$s)</string>
+    <!-- Summary of the card look while Liquid Glass is on; %1$s is the look -->
+    <string name="notification_look_glass_summary">%1$s. Shape only, as Liquid Glass is on</string>
+    <string name="notification_look_stock" translatable="false">Synkaeon</string>
+    <string name="notification_look_coloros" translatable="false">ColorOS</string>
+    <string name="notification_look_oneui" translatable="false">One UI</string>
+    <string name="notification_look_hyperos" translatable="false">HyperOS</string>
     <string name="notifications_kill_app_button_title">Kill app</string>
     <string name="notifications_kill_app_button_summary">Show a kill app button in the notification long-press menu</string>
     <string name="notifications_sounds_vibration_category">Sounds and vibration</string>

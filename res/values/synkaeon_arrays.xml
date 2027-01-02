@@ -1788,4 +1788,21 @@
         <item>0</item>
         <item>1</item>
     </string-array>
+
+    <!-- Look of the notification cards, heads-ups and toasts, the values of SystemStyle in SystemUI -->
+    <string-array name="notification_look_entries" translatable="false">
+        <item>@string/notification_look_follow</item>
+        <item>@string/notification_look_stock</item>
+        <item>@string/notification_look_coloros</item>
+        <item>@string/notification_look_oneui</item>
+        <item>@string/notification_look_hyperos</item>
+    </string-array>
+
+    <string-array name="notification_look_values" translatable="false">
+        <item>-1</item>
+        <item>0</item>
+        <item>2</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
 </resources>
