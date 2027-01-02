@@ -21,7 +21,10 @@ import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 
+@SearchIndexable
 class DynamicBarLyrics : SettingsPreferenceFragment() {
 
     private var language = LANGUAGE_ORIGINAL
@@ -144,6 +147,9 @@ class DynamicBarLyrics : SettingsPreferenceFragment() {
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.AEONLAB
 
     companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.dynamic_bar_lyrics)
+
         private const val TAG = "DynamicBarLyrics"
         private const val KEY_DEVICE_LANGUAGES = "dynamic_bar_lyrics_device_languages"
         private const val KEY_LANGUAGE = Settings.Secure.AX_DYNAMIC_BAR_LYRICS_LANGUAGE

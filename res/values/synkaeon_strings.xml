@@ -2201,4 +2201,11 @@
     <string name="default_launcher_reboot_message">The recents provider and permissions update on the next boot. Reboot now?</string>
     <string name="default_launcher_reboot_now">Reboot now</string>
     <string name="default_launcher_footer">Launchers marked Quickstep expose TouchInteractionService and RecentsActivity and can fully replace recents and gesture animations without root modules. On Android 17 (API 37), make sure your launcher build supports API 37 QuickSwitch (e.g. Lawnchair PR #7668).</string>
+
+    <!-- Words that Settings search finds an Aeon Lab page with [CHAR LIMIT=NONE] -->
+    <string name="keywords_dynamic_bar">island, notch, pill, punch hole, camera hole, chip, live activity</string>
+    <string name="keywords_dynamic_island">notch, pill, punch hole, camera hole, popup, live activity</string>
+    <string name="keywords_cutout_progress">notch, punch hole, camera hole, circle, download progress, battery ring</string>
+    <string name="keywords_liquid_glass">transparent, translucent, blur, frosted, refraction</string>
+    <string name="keywords_edge_light">edge lighting, screen border, glow, notification light</string>
 </resources>

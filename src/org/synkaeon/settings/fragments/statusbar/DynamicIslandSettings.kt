@@ -21,7 +21,10 @@ import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 
+@SearchIndexable
 class DynamicIslandSettings : SettingsPreferenceFragment() {
 
     override fun onCreate(icicle: Bundle?) {
@@ -30,4 +33,9 @@ class DynamicIslandSettings : SettingsPreferenceFragment() {
     }
 
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN
+
+    companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.dynamic_island_settings)
+    }
 }

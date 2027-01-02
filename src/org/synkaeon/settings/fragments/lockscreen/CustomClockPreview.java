@@ -38,6 +38,8 @@ import androidx.viewpager.widget.ViewPager;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
 import com.android.settings.core.SubSettingLauncher;
@@ -51,6 +53,7 @@ import java.util.Map;
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
+@SearchIndexable
 public class CustomClockPreview extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "CustomClockPreview";
@@ -409,4 +412,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     public int getMetricsCategory() {
         return MetricsProto.MetricsEvent.AEONLAB;
     }
+
+    public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
+            new BaseSearchIndexProvider(R.xml.lockscreen_clock_preview_settings);
 }

@@ -25,16 +25,22 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 import kotlin.math.roundToInt
 import org.json.JSONObject
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
 import org.synkaeon.settings.utils.toArgb
 
+@SearchIndexable
 class ColorsSettingsFragment : SettingsPreferenceFragment(), 
     Preference.OnPreferenceChangeListener {
 
     companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.monet_settings)
+
         private const val KEY_USE_WALLPAPER = "use_wallpaper_colors"
         private const val KEY_SEED_COLOR = "custom_seed_color"
         private const val KEY_WALLPAPER_SEED_COLOR = "wallpaper_seed_color"

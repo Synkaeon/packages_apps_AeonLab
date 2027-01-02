@@ -14,7 +14,10 @@ import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 
+@SearchIndexable
 class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     private lateinit var master: SwitchPreferenceCompat
@@ -84,14 +87,17 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
     // there. The shade has a switch of its own on the QS panel style page.
     private class Part(val key: String)
 
-    private companion object {
+    companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.coloros_experience_settings)
+
         const val KEY_MASTER = "cos_experience"
         // Not a part: it changes how notifications are laid out, so it is only on when picked.
         const val KEY_PILE = "cos_notification_pile"
         const val UNSET = -1
 
 
-        val PARTS = listOf(
+        private val PARTS = listOf(
             Part("cos_media"),
             Part("cos_volume"),
             Part("cos_mobile_icons"),
