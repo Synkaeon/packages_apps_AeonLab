@@ -1609,6 +1609,7 @@
     <string name="volume_panel_style_nothingos">NothingOS</string>
     <string name="volume_panel_style_motorola">Motorola</string>
     <string name="volume_panel_style_plasma">Plasma</string>
+    <string name="volume_panel_style_hyperos" translatable="false">HyperOS</string>
 
     <!-- Fonts -->
     <string name="font_styles_title">Font styles</string>
