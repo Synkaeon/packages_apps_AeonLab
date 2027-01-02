@@ -28,8 +28,8 @@ import com.android.settings.R;
  * setting. Every style is drawn at rest, the way the volume keys bring it up and before it is
  * expanded. Sizes are SystemUI dp, drawn on a 160 by 420 dp area and scaled to the view. Mini mode
  * drops the margins for thumbnails. The drawing follows volume_dialog, StyledVolumePanelLook and
- * the volume_panel_* resources in SystemUI, and its axion/volume and volume/plasma packages for the
- * last three, keep them in step.
+ * the volume_panel_* resources in SystemUI, its axion/volume and volume/plasma packages for
+ * NothingOS, Motorola and Plasma, and HyperOsVolumePanelLook for HyperOS, keep them in step.
  */
 public class VolumePanelPreviewView extends View {
     public static final int STOCK = 0;
@@ -40,6 +40,7 @@ public class VolumePanelPreviewView extends View {
     public static final int NOTHING_OS = 5;
     public static final int MOTOROLA = 6;
     public static final int PLASMA = 7;
+    public static final int HYPER_OS = 8;
 
     private static final float AREA_WIDTH = 160f;
     private static final float AREA_HEIGHT = 420f;
@@ -146,6 +147,9 @@ public class VolumePanelPreviewView extends View {
                 case MOTOROLA:
                     drawMotorola(canvas);
                     break;
+                case HYPER_OS:
+                    drawHyperOs(canvas);
+                    break;
                 default:
                     drawStock(canvas);
                     break;
@@ -181,6 +185,8 @@ public class VolumePanelPreviewView extends View {
                 return 378;
             case MOTOROLA:
                 return 377;
+            case HYPER_OS:
+                return 272;
             default:
                 return 418;
         }
@@ -346,6 +352,28 @@ public class VolumePanelPreviewView extends View {
         dots(canvas, 283, 24, 2, mOnSurface);
         circle(canvas, CENTER, 349, 28, mSurfaceContainer);
         glyph(canvas, R.drawable.ic_volume_odi_captions_disabled, CENTER, 349, 24, mOnSurface);
+    }
+
+    // HyperOS: a wide column with the dots that open the other streams in it, over the buttons for
+    // silent mode and do not disturb.
+    private void drawHyperOs(Canvas canvas) {
+        final int grey = mNight ? 0x99343333 : 0x996C7074;
+        final float x = CENTER - 29;
+        round(canvas, x, 0, 58, 172, 20, grey);
+        canvas.save();
+        mRect.set(d(x), 0, d(x + 58), d(172));
+        mPath.rewind();
+        mPath.addRoundRect(mRect, d(20), d(20), Path.Direction.CW);
+        canvas.clipPath(mPath);
+        mPaint.setColor(Color.WHITE);
+        canvas.drawRect(d(x), d(172 * (1 - LEVEL)), d(x + 58), d(172), mPaint);
+        canvas.restore();
+        dots(canvas, 20, 24, 2, 0x99FFFFFF);
+        glyph(canvas, R.drawable.ic_music_note, CENTER, 146, 28, 0xFF3482FF);
+        round(canvas, x, 182, 58, 40, 20, grey);
+        glyph(canvas, R.drawable.volume_preview_ringer_mute, CENTER, 202, 28, Color.WHITE);
+        round(canvas, x, 232, 58, 40, 20, grey);
+        glyph(canvas, R.drawable.volume_preview_dnd, CENTER, 252, 28, Color.WHITE);
     }
 
     // Plasma: thick black liquid flowing inward from the right edge with a glass tube inside.
