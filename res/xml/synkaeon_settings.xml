@@ -23,6 +23,18 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="top_level_aeonlab_category">
 
+        <!-- System style -->
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="system_style"
+            android:title="@string/system_style_title"
+            android:summary="@string/system_style_summary"
+            android:icon="@drawable/ic_system_style"
+            settings:keywords="@string/keywords_system_style"
+            settings:accentColor="@color/homepage_purple_bg"
+            settings:onAccentColor="@color/homepage_purple_fg"
+            settings:morphShape="cookie7"
+            android:fragment="org.synkaeon.settings.fragments.themes.SystemStyleSettings"/>
+
         <!-- Themes -->
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="themes"

@@ -90,6 +90,7 @@ object AeonLabBackupManager {
         R.xml.synkaeon_settings_status_bar,
         R.xml.synkaeon_settings_themes,
         R.xml.synkaeon_settings_volume_panel_style,
+        R.xml.system_style_settings,
         R.xml.wallpaper_depth,
         R.xml.wallpaper_settings,
     )
@@ -155,6 +156,8 @@ object AeonLabBackupManager {
             "cos_lockscreen_glass",
             "cos_notification_pile",
             "volume_panel_style",
+            SystemStyle.SETTING,
+            SystemStyle.SETTING_BACKUP,
             // The edited layout of the HyperOS Quick Settings.
             "modular_qs_hyperos_controls",
             "modular_qs_hyperos_tiles",

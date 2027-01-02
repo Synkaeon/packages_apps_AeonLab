@@ -51,6 +51,7 @@ import org.synkaeon.settings.fragments.themes.ColorOSExperienceSettings
 import org.synkaeon.settings.fragments.themes.GradientSettings
 import org.synkaeon.settings.fragments.themes.LiquidGlassSettings
 import org.synkaeon.settings.fragments.themes.LockGlympsSettings
+import org.synkaeon.settings.fragments.themes.SystemStyleSettings
 import org.synkaeon.settings.fragments.themes.Themes
 import org.synkaeon.settings.fragments.themes.VolumePanelStyleSettings
 import org.synkaeon.settings.fragments.themes.Wallpaper
@@ -140,6 +141,8 @@ enum class OptionPage(
     val fragment: Class<out Fragment>,
     vararg val codeOptions: CodeOption,
 ) {
+    SYSTEM_STYLE(R.xml.system_style_settings, R.string.system_style_title,
+        SystemStyleSettings::class.java),
     LIQUID_GLASS(R.xml.liquid_glass_settings, R.string.liquid_glass_title,
         LiquidGlassSettings::class.java),
     GRADIENTS(R.xml.gradient_settings, R.string.gradient_settings_title,

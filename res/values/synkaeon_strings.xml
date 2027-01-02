@@ -2242,4 +2242,42 @@
     <string name="changed_options_not_set">not set</string>
     <!-- Description of the button that resets one option, for screen readers -->
     <string name="changed_options_reset_one">Reset <xliff:g id="option" example="Battery style">%1$s</xliff:g></string>
+
+    <!-- System style: one look for the whole system. Title of the page [CHAR LIMIT=40] -->
+    <string name="system_style_title">System style</string>
+    <string name="system_style_summary">One look for panels, charging, lock screen and more</string>
+    <!-- The look of Android and Synkaeon, next to those of other systems [CHAR LIMIT=14] -->
+    <string name="system_style_stock">Stock</string>
+    <string name="keywords_system_style">theme, look, skin, HyperOS, One UI, ColorOS</string>
+    <!-- Takes the style back -->
+    <string name="system_style_undo_title">Undo</string>
+    <string name="system_style_undo_summary">Gives every part back what it had before the first style. What you changed yourself since then stays.</string>
+    <!-- Header of the list of parts that a style changes -->
+    <string name="system_style_parts_category">Changed by a style</string>
+    <!-- Header of the list of parts that take the style unless another look is picked -->
+    <string name="system_style_new_parts_category">Follow the style</string>
+    <!-- Header of links to fonts and icons, which a style does not change -->
+    <string name="system_style_links_category">Not part of a style</string>
+    <!-- Choice of a part: the look of the system style -->
+    <string name="system_style_follow">Follows the style</string>
+    <!-- Parts of the system that a style changes [CHAR LIMIT=40] -->
+    <string name="system_style_part_shade">ColorOS shade</string>
+    <string name="system_style_part_media">Media lights and seek bar</string>
+    <string name="system_style_part_network_traffic">Look of the network speed</string>
+    <string name="system_style_part_shortcuts">Lock screen shortcuts</string>
+    <string name="system_style_part_charging">Plug-in animation</string>
+    <string name="system_style_part_notification_cards">Notification cards</string>
+    <string name="system_style_part_heads_up">Heads-up notifications</string>
+    <string name="system_style_part_toast">Short messages of apps</string>
+    <!-- State of a part below its name. A ticked part while no style is chosen -->
+    <string name="system_style_state_ready">Changes with a style</string>
+    <!-- A part that the style set to the stock look, as it has none of its own -->
+    <string name="system_style_state_stock"><xliff:g id="style" example="HyperOS">%1$s</xliff:g> has the stock look here</string>
+    <!-- A part that the user set to something else after the style was chosen -->
+    <string name="system_style_state_changed">Changed by you since. Tap the style again to bring it back.</string>
+    <!-- A part that is not ticked -->
+    <string name="system_style_state_left_out">Stays as you have it</string>
+    <!-- A part that the chosen style does not have -->
+    <string name="system_style_state_none">Only with ColorOS</string>
+    <string name="system_style_footer">A style works at once, without a restart. The network speed only changes its look and is not turned on. The clock of the lock screen, sounds, colors and Liquid Glass stay as they are.</string>
 </resources>
