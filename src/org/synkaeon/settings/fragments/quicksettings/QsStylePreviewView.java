@@ -691,20 +691,20 @@ public class QsStylePreviewView extends View {
         final float side = panelSide();
         final float gap = 8;
         final float cell = 88.9f;
-        final float height = 80.8f;
+        final float height = 71.1f;
         final float wide = cell * 2 + gap;
         final float width = wide * 2 + gap;
         final float card = height * 2 + gap;
         float y = 0;
 
         for (int i = WIFI; i <= BLUETOOTH; i++) {
-            wideTile(canvas, i, side + i * (wide + gap), y, wide, height, 55, 33);
+            wideTile(canvas, i, side + i * (wide + gap), y, wide, height, 47, 28);
         }
         y += height + gap;
-        surface(canvas, side, y, width, card, 40);
+        surface(canvas, side, y, width, card, 34);
         for (int k = 0; k < 8; k++) {
             roundTile(canvas, MODES + k, side + width * (k % 4 + .5f) / 4,
-                    y + card / 2 + (k < 4 ? -35 : 35), 24, 29);
+                    y + card / 2 + (k < 4 ? -33 : 33), 22, 26);
         }
         mPaint.setColor(alpha(mInk, .5f));
         round(canvas, side + width / 2 - 15, y + card - 10, side + width / 2 + 15, y + card - 7,
@@ -712,9 +712,9 @@ public class QsStylePreviewView extends View {
 
         y += card + gap;
         final float sliderWidth = cell * 3 + gap * 2;
-        final float sliderHeight = 72.7f;
+        final float sliderHeight = 58.6f;
         final float button = side + width - cell / 2;
-        final float buttonRadius = 35.4f;
+        final float buttonRadius = 31.1f;
         for (int k = 0; k < 2; k++) {
             final float middle = y + height / 2;
             final float top = middle - sliderHeight / 2;
@@ -722,7 +722,8 @@ public class QsStylePreviewView extends View {
             mPaint.setColor(mFill);
             round(canvas, side, top, side + sliderWidth * (k == 0 ? .73f : .67f),
                     top + sliderHeight, sliderHeight / 2);
-            icon(canvas, k == 0 ? BRIGHTNESS : VOLUME, side + 36, middle, 28, mFillInk);
+            icon(canvas, k == 0 ? BRIGHTNESS : VOLUME, side + sliderHeight / 2, middle, 28,
+                    mFillInk);
             // Dark mode shows its state, and the sound mode is on unless it is silent.
             final boolean on = k == 1 || isNight();
             tileSurface(canvas, button - buttonRadius, middle - buttonRadius, buttonRadius * 2,
