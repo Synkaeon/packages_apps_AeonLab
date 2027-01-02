@@ -46,6 +46,7 @@ import org.synkaeon.settings.utils.PreferenceUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
@@ -65,6 +66,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private static final String KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode";
 
     private ViewPager viewPager;
+    private SystemLockScreenView systemLockScreen;
     private ClockPagerAdapter pagerAdapter;
     private ExtendedFloatingActionButton applyFab;
     private View highlightGuide;
@@ -255,6 +257,15 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         mAppliedClock = mClockPosition;
         viewPager.setCurrentItem(mClockPosition);
 
+        // The real lock screen over the still picture, which stays for swiping and without SystemUI
+        systemLockScreen = clockPreviewPref.findViewById(R.id.system_lock_screen);
+        systemLockScreen.setOnShownChanged(shown -> {
+            viewPager.setAlpha(shown ? 0f : 1f);
+            return kotlin.Unit.INSTANCE;
+        });
+        systemLockScreen.setHeldBack(isFirstTime());
+        showSystemLockScreen();
+
         applyFab.setOnClickListener(v -> {
             ClockUtils.performClickFeedback(v, true);
             Context ctx = getContext();
@@ -285,6 +296,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
             highlightGuide.setOnClickListener(v -> {
                 highlightGuide.setVisibility(View.GONE);
                 disableHighlight();
+                systemLockScreen.setHeldBack(false);
             });
         } else {
             highlightGuide.setVisibility(View.GONE);
@@ -292,7 +304,11 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
 
         viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
-            public void onPageScrollStateChanged(int state) {}
+            public void onPageScrollStateChanged(int state) {
+                final boolean isStill = state == ViewPager.SCROLL_STATE_IDLE;
+                if (isStill) showSystemLockScreen();
+                systemLockScreen.setHeldBack(!isStill || isFirstTime());
+            }
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {}
             @Override
@@ -321,6 +337,14 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         mSyncingPager = true;
         viewPager.setCurrentItem(applied, false);
         mSyncingPager = false;
+        showSystemLockScreen();
+    }
+
+    /** Shows the clock of this page, also if it is not applied. The rest is as it is stored. */
+    private void showSystemLockScreen() {
+        if (systemLockScreen == null) return;
+        systemLockScreen.show(Map.of(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+                String.valueOf(CLOCKS.get(mClockPosition).getId())));
     }
 
     private void updateClockName(int position) {
