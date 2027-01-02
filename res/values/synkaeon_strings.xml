@@ -386,6 +386,7 @@
     <string name="lockscreen_custom_image_title">Select AOD image</string>
     <string name="lockscreen_custom_image_summary">Set a custom image for Always-on display</string>
     <string name="lockscreen_custom_image_pick_summary">Select an image from gallery</string>
+    <string name="lockscreen_custom_image_needs_clock">Needs a custom clock style. Pick one above first.</string>
     <string name="ambient_display_category_title">Ambient display</string>
     <string name="ambient_bottom_title">AOD bottom content</string>
     <string name="ambient_battery_disable_title">Disabled</string>
