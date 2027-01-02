@@ -150,6 +150,7 @@ object AeonLabBackupManager {
             "cos_volume",
             "cos_mobile_icons",
             "cos_lockscreen_glass",
+            "cos_notification_pile",
             "volume_panel_style",
             "liquid_glass_tab_bars_float",
             "liquid_glass_tab_bars_excluded",
