@@ -21,8 +21,8 @@ import com.android.systemui.Flags;
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
 
 /**
- * The columns of the Quick Settings grid in one orientation. The default is the count SystemUI has
- * for this screen in that orientation.
+ * The columns or rows of the Quick Settings grid in one orientation. The default is the count
+ * SystemUI has for this screen in that orientation.
  */
 public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
 
@@ -32,16 +32,22 @@ public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
     public QsTileColumnsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         try {
-            final int columns = getSystemUiColumns(context,
-                    Settings.System.QS_TILES_COLUMNS_LANDSCAPE.equals(getKey()));
-            setMax(Math.max(getMax(), columns));
-            setDefaultValue(columns);
+            final boolean isRows = Settings.System.QS_TILES_ROWS.equals(getKey())
+                    || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(getKey());
+            final Resources res = getSystemUiResources(context,
+                    Settings.System.QS_TILES_COLUMNS_LANDSCAPE.equals(getKey())
+                            || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(getKey()));
+            final int count = isRows
+                    ? res.getInteger(id(res, "quick_settings_paginated_grid_num_rows", "integer"))
+                    : getSystemUiColumns(context, res);
+            setMax(Math.max(getMax(), count));
+            setDefaultValue(count);
         } catch (NameNotFoundException | Resources.NotFoundException e) {
-            Log.w(TAG, "No default columns in SystemUI", e);
+            Log.w(TAG, "No default count in SystemUI", e);
         }
     }
 
-    private static int getSystemUiColumns(Context context, boolean landscape)
+    private static Resources getSystemUiResources(Context context, boolean landscape)
             throws NameNotFoundException {
         // The whole screen, which this app can have only a part of.
         final Rect screen = context.getSystemService(WindowManager.class)
@@ -57,8 +63,11 @@ public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
         config.smallestScreenWidthDp = shortSide;
         config.screenLayout = Configuration.reduceScreenLayout(
                 Configuration.resetScreenLayout(config.screenLayout), longSide, shortSide);
-        final Resources res = context.createPackageContext(SYSTEMUI, 0)
+        return context.createPackageContext(SYSTEMUI, 0)
                 .createConfigurationContext(config).getResources();
+    }
+
+    private static int getSystemUiColumns(Context context, Resources res) {
         final boolean split = res.getBoolean(id(res, "config_use_split_notification_shade", "bool"))
                 || res.getBoolean(id(res, "force_config_use_split_notification_shade", "bool"));
         if (isDualShade(context, res, split)) {
