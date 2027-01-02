@@ -29,7 +29,8 @@ import com.android.settings.R;
  * expanded. Sizes are SystemUI dp, drawn on a 160 by 420 dp area and scaled to the view. Mini mode
  * drops the margins for thumbnails. The drawing follows volume_dialog, StyledVolumePanelLook and
  * the volume_panel_* resources in SystemUI, its axion/volume and volume/plasma packages for
- * NothingOS, Motorola and Plasma, and HyperOsVolumePanelLook for HyperOS, keep them in step.
+ * NothingOS, Motorola and Plasma, CosVolumePanel for ColorOS and HyperOsVolumePanelLook for
+ * HyperOS, keep them in step.
  */
 public class VolumePanelPreviewView extends View {
     public static final int STOCK = 0;
@@ -180,7 +181,7 @@ public class VolumePanelPreviewView extends View {
             case MYUI:
                 return 379;
             case COLOR_OS:
-                return 262;
+                return 220;
             case NOTHING_OS:
                 return 378;
             case MOTOROLA:
@@ -298,12 +299,12 @@ public class VolumePanelPreviewView extends View {
     // ColorOS: a tall glass pill with a bright fill that catches the light along its rim, and the
     // button that opens the other streams under it.
     private void drawColorOs(Canvas canvas) {
-        final float height = 224;
+        final float height = 180;
         final float left = d(CENTER - 23);
         final float right = d(CENTER + 23);
         final float top = d(height * (1 - LEVEL));
         final float r = d(23);
-        round(canvas, CENTER - 23, 0, 46, height, 23, 0x73202020);
+        round(canvas, CENTER - 23, 0, 46, height, 23, 0x4D595959);
 
         mRect.set(left, 0, right, d(height));
         mPath.rewind();
@@ -311,7 +312,7 @@ public class VolumePanelPreviewView extends View {
         canvas.save();
         canvas.clipPath(mPath);
         canvas.clipRect(left, top, right, d(height));
-        mPaint.setColor(0xCEFFFFFF);
+        mPaint.setColor(0x8CFFFFFF);
         canvas.drawRect(mRect, mPaint);
         mPaint.setColor(Color.BLACK);
         mPaint.setShader(new LinearGradient(left, 0, right, d(height),
@@ -325,10 +326,10 @@ public class VolumePanelPreviewView extends View {
         canvas.drawRect(left, top, right, top + d(1), mPaint);
         canvas.restore();
         edge(canvas, 0, 46, height, 0x33FFFFFF);
-        glyph(canvas, R.drawable.ic_music_note, CENTER, 192, 24, 0xB3000000);
+        glyph(canvas, R.drawable.ic_music_note, CENTER, 156, 24, 0xB3000000);
 
-        round(canvas, CENTER - 23, 228, 46, 34, 17, 0x59000000);
-        dots(canvas, 245, 20, 1.5f, 0xE6FFFFFF);
+        round(canvas, CENTER - 23, 186, 46, 34, 17, 0x4D595959);
+        dots(canvas, 203, 20, 1.5f, 0xE6FFFFFF);
     }
 
     // NothingOS: a round ringer button over a card with one slim pill, a line of dots where it is
