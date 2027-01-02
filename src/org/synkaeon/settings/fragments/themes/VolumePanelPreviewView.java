@@ -176,7 +176,7 @@ public class VolumePanelPreviewView extends View {
             case EXPANDABLE:
                 return 348;
             case ONE_UI:
-                return 248;
+                return 210;
             case MYUI:
                 return 379;
             case COLOR_OS:
@@ -259,12 +259,25 @@ public class VolumePanelPreviewView extends View {
         glyph(canvas, R.drawable.volume_preview_tuner, CENTER, 324, 24, 0xFFFFFFFF);
     }
 
-    // One UI: a single wide pill, with the dots that expand the panel on top of it.
+    // One UI: a single pill with the dots that expand the panel on top of it. Its fill has a round
+    // end and is faint at the bottom.
     private void drawOneUi(Canvas canvas) {
-        pill(canvas, 0, 52, 248, mNight ? 0xCCA6A6A9 : 0xCCC8C8CA,
-                mNight ? 0xFFE5E5E5 : 0xFFF7F7F7);
-        dots(canvas, 20, 24, 2, 0xFF1B1B1B);
-        glyph(canvas, R.drawable.ic_music_note, CENTER, 222, 20, 0xFF1B1B1B);
+        final float height = 210;
+        final float left = d(CENTER - 21);
+        final float right = d(CENTER + 21);
+        final float top = d(height * (1 - LEVEL));
+        final float r = d(21);
+        round(canvas, CENTER - 21, 0, 42, height, 21, mNight ? 0xD9A6A6A9 : 0xD9C9C9CC);
+        final int fill = mNight ? 0xFFE5E5E5 : 0xFFFFFFFF;
+        mPaint.setColor(Color.BLACK);
+        mPaint.setShader(new LinearGradient(0, top, 0, d(height), fill, alpha(fill, .5f),
+                Shader.TileMode.CLAMP));
+        mRect.set(left, top, right, d(height));
+        canvas.drawRoundRect(mRect, r, r, mPaint);
+        mPaint.setShader(null);
+        edge(canvas, 0, 42, height, mNight ? 0x26000000 : 0x1A000000);
+        dots(canvas, 19, 24, 2, 0xFF252525);
+        glyph(canvas, R.drawable.ic_music_note, CENTER, height - 21, 24, 0xFF252525);
     }
 
     // MyUI: a narrow glass column with a thin track that has no thumb, the dots that expand it
