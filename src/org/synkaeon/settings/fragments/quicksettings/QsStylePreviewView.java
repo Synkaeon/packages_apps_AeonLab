@@ -53,6 +53,7 @@ public class QsStylePreviewView extends View {
     public static final int MYUI = 5;
     public static final int HARMONY = 6;
     public static final int ONEUI = 7;
+    public static final int HYPEROS = 8;
 
     // The Remix looks, the values of "qs_remix_style" and QsStyle in SystemUI.
     // 7 belonged to RR's Catalyxx glass, which Liquid Glass replaces.
@@ -149,6 +150,8 @@ public class QsStylePreviewView extends View {
     private static final int COLOROS_BLUE = 0xFF0068FF;
     private static final int COLOROS_RED = 0xFFDB382C;
     private static final int HARMONY_BLUE = 0xFF0A59F7;
+    private static final int HYPEROS_BLUE = 0xFF3482FF;
+    private static final int HYPEROS_ORANGE = 0xFFFF9F05;
     private static final int DARK_INK = 0xFF1A1A1A;
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -398,6 +401,7 @@ public class QsStylePreviewView extends View {
             case NOTHING: return 32;
             case MYUI: return 20.6f;
             case HARMONY: return 18.5f;
+            case HYPEROS: return 33.8f;
             default: return 16.5f;
         }
     }
@@ -416,6 +420,9 @@ public class QsStylePreviewView extends View {
                 break;
             case HARMONY:
                 drawHarmony(canvas);
+                break;
+            case HYPEROS:
+                drawHyperOs(canvas);
                 break;
             default:
                 drawOneUi(canvas);
@@ -476,6 +483,15 @@ public class QsStylePreviewView extends View {
                 mInkOnActive = Color.WHITE;
                 mFill = HARMONY_BLUE;
                 mFillInk = Color.WHITE;
+                break;
+            case HYPEROS:
+                mSurface = night ? 0x66000000 : 0x80000000;
+                mRim = Color.TRANSPARENT;
+                mActive = 0xEBFFFFFF;
+                mInk = Color.WHITE;
+                mInkOnActive = HYPEROS_BLUE;
+                mTrack = mSurface;
+                mFill = 0xEBFFFFFF;
                 break;
             default:
                 mChip = 0x40000000;
@@ -699,6 +715,41 @@ public class QsStylePreviewView extends View {
         mediaRow(canvas, side, y, width, height, height / 2);
     }
 
+    // HyperOS: two network cards, the media card beside two tall sliders, then round tiles with
+    // their names below. What is on is white, with the color in its icon.
+    private void drawHyperOs(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 75f;
+        final float step = cell + 14.8f;
+        final float wide = cell + step;
+        final float right = side + step * 2;
+
+        litTile(canvas, WIFI, side, 0, wide, cell);
+        litTile(canvas, BLUETOOTH, right, 0, wide, cell);
+
+        float y = step;
+        mediaCard(canvas, side, y, wide, 24);
+        slider(canvas, BRIGHTNESS, right, y, cell, wide, .73f, HYPEROS_ORANGE);
+        slider(canvas, VOLUME, right + step, y, cell, wide, .66f, HYPEROS_BLUE);
+
+        y += step * 2;
+        for (int k = 0; k < 8; k++) {
+            final int i = MODES + k;
+            final float x = side + (k % 4) * step;
+            final float cy = y + (k / 4) * 121;
+            roundTile(canvas, i, x + cell / 2, cy + cell / 2, cell * .475f, 35);
+            label(canvas, label(i), x + cell / 2, cy + cell + 16, step - 4, 12, false, mInk, true);
+        }
+    }
+
+    /** A wide tile that is lit as a whole, without a circle behind its icon. */
+    private void litTile(Canvas canvas, int i, float x, float y, float w, float h) {
+        tileSurface(canvas, x, y, w, h, 24, ON[i]);
+        icon(canvas, i, x + 35, y + h / 2, 35, ON[i] ? mInkOnActive : mInk);
+        label(canvas, label(i), x + 59, y + h / 2 + 5, w - 71, 15, true,
+                ON[i] ? Color.BLACK : mInk, false);
+    }
+
     /** The square media card: the art and the output at the top, the title, then the controls. */
     private void mediaCard(Canvas canvas, float x, float y, float size, float r) {
         surface(canvas, x, y, size, size, r);
@@ -766,7 +817,7 @@ public class QsStylePreviewView extends View {
     /** A tall slider, filled from the bottom. */
     private void slider(Canvas canvas, int i, float x, float y, float w, float h, float level,
             int ink) {
-        final float r = mStyle == MYUI ? 22 : w / 2;
+        final float r = mStyle == MYUI ? 22 : mStyle == HYPEROS ? 24 : w / 2;
         mRect.set(d(x), d(y), d(x + w), d(y + h));
         canvas.save();
         mPath.reset();
@@ -781,7 +832,7 @@ public class QsStylePreviewView extends View {
         if (mRim != Color.TRANSPARENT) {
             outline(canvas, x, y, w, h, r, mRim);
         }
-        icon(canvas, i, x + w / 2, y + h - w / 2, 25, ink);
+        icon(canvas, i, x + w / 2, y + h - w / 2, mStyle == HYPEROS ? 34 : 25, ink);
     }
 
     /** The previous, play and next buttons of a media card. */

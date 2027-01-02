@@ -891,6 +891,7 @@
     <string name="qs_panel_style_myui" translatable="false">MyUI</string>
     <string name="qs_panel_style_harmony" translatable="false">Harmony</string>
     <string name="qs_panel_style_oneui" translatable="false">One UI</string>
+    <string name="qs_panel_style_hyperos" translatable="false">HyperOS</string>
     <string name="qs_remix_style_title">Remix style</string>
     <string name="qs_remix_style_stock" translatable="false">Stock</string>
     <string name="qs_remix_style_remix" translatable="false">Remix</string>
