@@ -17,7 +17,10 @@
 package org.synkaeon.settings.fragments.statusbar;
 
 import android.content.ContentResolver;
+import android.content.BroadcastReceiver;
 import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -105,9 +108,30 @@ public class Clock extends SettingsPreferenceFragment
         mClockDateFormat.setOnPreferenceChangeListener(this);
     }
 
+    private final BroadcastReceiver mTimeReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            updateHero();
+        }
+    };
+
     @Override
     public void onResume() {
         super.onResume();
+        final IntentFilter filter = new IntentFilter(Intent.ACTION_TIME_TICK);
+        filter.addAction(Intent.ACTION_TIME_CHANGED);
+        filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
+        getContext().registerReceiver(mTimeReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+        updateHero();
+    }
+
+    @Override
+    public void onPause() {
+        getContext().unregisterReceiver(mTimeReceiver);
+        super.onPause();
+    }
+
+    private void updateHero() {
         final PageHeroPreference hero = findPreference("clock_hero");
         hero.setValue(DateFormat.getTimeFormat(getContext()).format(new Date()));
         hero.setSummary(DateFormat.getLongDateFormat(getContext()).format(new Date()));
@@ -132,7 +156,8 @@ public class Clock extends SettingsPreferenceFragment
             parseClockDateFormats();
             return true;
       } else if (preference == mClockDateStyle) {
-          parseClockDateFormats();
+          // The new style is only stored after this returns
+          parseClockDateFormats(Integer.parseInt((String) newValue));
           return true;
       } else if (preference == mClockDateFormat) {
           int index = mClockDateFormat.findIndexOfValue((String) newValue);
@@ -163,6 +188,11 @@ public class Clock extends SettingsPreferenceFragment
     }
 
     private void parseClockDateFormats() {
+        parseClockDateFormats(Settings.System.getIntForUser(getActivity().getContentResolver(),
+                Settings.System.STATUS_BAR_CLOCK_DATE_STYLE, 0, UserHandle.USER_CURRENT));
+    }
+
+    private void parseClockDateFormats(int dateFormat) {
         String[] dateEntries = getResources().getStringArray(
                 R.array.status_bar_date_format_entries_values);
         CharSequence parsedDateEntries[];
@@ -170,8 +200,6 @@ public class Clock extends SettingsPreferenceFragment
         Date now = new Date();
 
         int lastEntry = dateEntries.length - 1;
-        int dateFormat = Settings.System.getIntForUser(getActivity()
-                .getContentResolver(), Settings.System.STATUS_BAR_CLOCK_DATE_STYLE, 0, UserHandle.USER_CURRENT);
         for (int i = 0; i < dateEntries.length; i++) {
             if (i == lastEntry) {
                 parsedDateEntries[i] = dateEntries[i];

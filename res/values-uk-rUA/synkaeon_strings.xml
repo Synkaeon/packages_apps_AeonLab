@@ -1139,7 +1139,7 @@
     <string name="pif_active_model">Активно: %1$s</string>
     <string name="pif_canary_fingerprint">Користувацький відбиток</string>
     <string name="pif_beta_fingerprint">Відбиток бета-версії</string>
-    <string name="pif_patch_age">Пропатчено днем пізніше</string>
+    <string name="pif_patch_age">Патч %1$s \u00b7 %2$d дн. тому</string>
     <string name="pif_days_left">Залишилось %1$d дн</string>
     <string name="pif_expired">Термін дії закінчився</string>
     <string name="pif_vending_finger_custom_clear_hint">Торкніться для вимкнення</string>
