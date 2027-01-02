@@ -42,6 +42,8 @@ class ColorOSExperienceSettings : AeonLabPageFragment() {
         pile = findPreference(KEY_PILE)!!
         pile.setOnPreferenceChangeListener { _, newValue ->
             putInt(KEY_PILE, if (newValue == true) 1 else 0)
+            // It can also come from the layouts of the lock screen.
+            if (newValue != true && isLockScreenPile()) putInt(KEY_LOCK_SCREEN_LAYOUT, 0)
             true
         }
         PARTS.forEach { part ->
@@ -65,9 +67,18 @@ class ColorOSExperienceSettings : AeonLabPageFragment() {
         }
         master.isChecked = PARTS.any { readPart(it) }
         pile.isChecked =
-            Settings.Secure.getIntForUser(
-                requireContext().contentResolver, KEY_PILE, 0, UserHandle.USER_CURRENT) == 1
+            isLockScreenPile() ||
+                Settings.Secure.getIntForUser(
+                    requireContext().contentResolver, KEY_PILE, 0, UserHandle.USER_CURRENT) == 1
     }
+
+    private fun isLockScreenPile(): Boolean =
+        Settings.Secure.getIntForUser(
+            requireContext().contentResolver,
+            KEY_LOCK_SCREEN_LAYOUT,
+            0,
+            UserHandle.USER_CURRENT,
+        ) == LOCK_SCREEN_LAYOUT_PILE
 
     // The part if it was set, else the master switch, else off. This is the order SystemUI
     // reads them in.
@@ -94,6 +105,8 @@ class ColorOSExperienceSettings : AeonLabPageFragment() {
         const val KEY_MASTER = "cos_experience"
         // Not a part: it changes how notifications are laid out, so it is only on when picked.
         const val KEY_PILE = "cos_notification_pile"
+        const val KEY_LOCK_SCREEN_LAYOUT = "lockscreen_notification_layout"
+        const val LOCK_SCREEN_LAYOUT_PILE = 1
         const val UNSET = -1
 
 

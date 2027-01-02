@@ -2132,6 +2132,16 @@
     <string name="lockscreen_shortcut_style_title">Shortcut style</string>
     <string name="lockscreen_shortcut_style_summary">Look of the two shortcuts at the bottom of the lock screen</string>
     <string name="lockscreen_shortcut_style_icon">Icon only</string>
+
+    <!-- How the lock screen shows its notifications -->
+    <string name="lockscreen_notification_layout_title">Notification layout</string>
+    <string name="lockscreen_notification_layout_cards">Cards</string>
+    <string name="lockscreen_notification_layout_pile">Pile</string>
+    <string name="lockscreen_notification_layout_icons">Icons</string>
+    <string name="lockscreen_notification_layout_number">Number</string>
+    <!-- %s is the chosen layout, like "Icons" -->
+    <string name="lockscreen_notification_layout_summary">%s. Tap the icons or the number to see the cards. New notifications, calls and live updates are always cards, and a pile is in the notification panel too.</string>
+
     <string name="lockscreen_hide_lock_icon_title">Hide lock icon</string>
     <string name="lockscreen_hide_lock_icon_summary">Hide the lock and unlock icons on the lockscreen while keeping the fingerprint icon visible</string>
 

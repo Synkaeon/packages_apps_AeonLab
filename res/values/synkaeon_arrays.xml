@@ -1667,6 +1667,20 @@
         <item>3</item>
     </string-array>
 
+    <string-array name="lockscreen_notification_layout_entries" translatable="false">
+        <item>@string/lockscreen_notification_layout_cards</item>
+        <item>@string/lockscreen_notification_layout_pile</item>
+        <item>@string/lockscreen_notification_layout_icons</item>
+        <item>@string/lockscreen_notification_layout_number</item>
+    </string-array>
+
+    <string-array name="lockscreen_notification_layout_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
     <string-array name="lockscreen_widgets_style_entries">
         <item>@string/lockscreen_widgets_style1</item>
         <item>@string/lockscreen_widgets_style2</item>

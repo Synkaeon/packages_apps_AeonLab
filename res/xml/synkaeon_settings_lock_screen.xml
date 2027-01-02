@@ -132,6 +132,15 @@
             android:summary="@string/lockscreen_hide_lock_icon_summary"
             android:defaultValue="false" />
 
+        <!-- Cards, a pile, icons or a number -->
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="lockscreen_notification_layout"
+            android:title="@string/lockscreen_notification_layout_title"
+            android:entries="@array/lockscreen_notification_layout_entries"
+            android:entryValues="@array/lockscreen_notification_layout_values"
+            android:summary="@string/lockscreen_notification_layout_summary"
+            android:defaultValue="0" />
+
         <!-- Look of the two shortcuts -->
         <org.synkaeon.settings.preferences.FeatureTilePreference
             android:key="lockscreen_shortcut_settings"
