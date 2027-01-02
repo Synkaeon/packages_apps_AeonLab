@@ -7,6 +7,7 @@ package org.synkaeon.settings.utils
 
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
 import android.content.res.XmlResourceParser
 import android.os.Build
 import android.os.SystemProperties
@@ -15,6 +16,8 @@ import android.provider.Settings
 import android.util.Log
 import com.android.settings.R
 import lineageos.providers.LineageSettings
+import org.lineageos.internal.util.DeviceKeysConstants.getLaunchAppSetting
+import org.lineageos.internal.util.DeviceKeysConstants.getLaunchShortcutSetting
 import org.json.JSONException
 import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
@@ -125,6 +128,7 @@ object AeonLabBackupManager {
             "network_traffic_style",
             "lockscreen_widgets",
             "lockscreen_widgets_extras",
+            "lock_glymps_custom_urls",
             "status_bar_carrier_key",
             "synkaeon_themed_logo",
             "aeon_lab_expressive",
@@ -191,6 +195,11 @@ object AeonLabBackupManager {
         ),
         NS_LINEAGE_SYSTEM to setOf(
             LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION,
+            // The app and the shortcut of "Open app"
+            getLaunchAppSetting(LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION),
+            getLaunchShortcutSetting(LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION),
+            getLaunchAppSetting(LineageSettings.System.KEY_SHAKE_GESTURE_ACTION),
+            getLaunchShortcutSetting(LineageSettings.System.KEY_SHAKE_GESTURE_ACTION),
         ),
         NS_LINEAGE_SECURE to setOf(
             LineageSettings.Secure.POWER_MENU_ACTIONS,
@@ -449,7 +458,21 @@ object AeonLabBackupManager {
             }
         }
 
+        startServices(context)
         return RestoreResult(restored = restored, failed = failed)
+    }
+
+    /** Services that their switches start, and that otherwise only start with the phone. */
+    private fun startServices(context: Context) {
+        WallpaperSubjectExtractorService.startIfAuto(context, extractNow = true)
+        if (Settings.System.getInt(context.contentResolver, "lock_glymps_enabled", 0) == 1) {
+            try {
+                context.startService(Intent().setClassName("com.android.systemui",
+                    "com.android.systemui.lockglymps.LockGlympsService"))
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "Cannot start Wallpaper Glymps", e)
+            }
+        }
     }
 
     private fun readSetting(resolver: ContentResolver, ns: String, key: String): String? =
