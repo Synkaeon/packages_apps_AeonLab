@@ -179,12 +179,13 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
     }
 
     private void setWidgetAndPreferenceValues(String widgets, Preference... preferences) {
-        if (widgets == null) {
-            return;
-        }
-        List<String> widgetList = Arrays.asList(widgets.split(","));
-        for (int i = 0; i < preferences.length && i < widgetList.size(); i++) {
-            String value = widgetList.get(i).trim();
+        // A list keeps what was picked without Apply, so show what is applied, also if it is none
+        List<String> widgetList = Arrays.asList((widgets == null ? "" : widgets).split(","));
+        for (int i = 0; i < preferences.length; i++) {
+            String value = i < widgetList.size() ? widgetList.get(i).trim() : "";
+            if (value.isEmpty()) {
+                value = "none";
+            }
             Preference pref = preferences[i];
             widgetKeysMap.put(pref, value);
             if (pref instanceof ListPreference) {
