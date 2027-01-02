@@ -384,7 +384,7 @@ class OptionCatalog(context: Context, private val store: SettingStore) {
         private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 
         /** What the page of the lock screen widgets collects until Apply stores them together. */
-        private val PAGE_ONLY = setOf(
+        internal val PAGE_ONLY = setOf(
             "main_custom_widgets1", "main_custom_widgets2",
             "custom_widgets1", "custom_widgets2", "custom_widgets3", "custom_widgets4",
         )

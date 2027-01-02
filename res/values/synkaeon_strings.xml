@@ -2309,4 +2309,73 @@
     <!-- A part that the chosen style does not have -->
     <string name="system_style_state_none">Only with ColorOS</string>
     <string name="system_style_footer">A style works at once, without a restart. The network speed only changes its look and is not turned on. The clock of the lock screen, sounds, colors and Liquid Glass stay as they are.</string>
+
+    <!-- Lock screen editor: one screen with a picture of the lock screen and tabs for its parts. Header of its two options -->
+    <string name="lock_editor_category">Editor</string>
+    <string name="lock_editor_title">Edit lock screen</string>
+    <string name="lock_editor_summary">Clock, wallpaper, widgets and more in one place, with a picture of the result</string>
+    <string name="keywords_lock_editor">look, template, theme, customize, clock, wallpaper, always-on display</string>
+    <string name="lock_editor_menu_title">Editor in the lock screen menu</string>
+    <string name="lock_editor_menu_summary">Touch and hold the lock screen to get to the editor. The entry for wallpaper and style stays above it</string>
+    <!-- Tabs of the editor [CHAR LIMIT=16] -->
+    <string name="lock_editor_tab_looks">Looks</string>
+    <string name="lock_editor_tab_clock">Clock</string>
+    <string name="lock_editor_tab_wallpaper">Wallpaper</string>
+    <string name="lock_editor_tab_widgets">Widgets</string>
+    <string name="lock_editor_tab_notifications">Notifications</string>
+    <string name="lock_editor_tab_aod">AOD</string>
+    <!-- Parts of the picture, for TalkBack -->
+    <string name="lock_editor_left_shortcut">Left shortcut</string>
+    <string name="lock_editor_right_shortcut">Right shortcut</string>
+    <!-- Header of the finished looks that come with the system -->
+    <string name="lock_editor_templates">Templates</string>
+    <!-- Header of the looks that the user saved -->
+    <string name="lock_editor_my_looks">My looks</string>
+    <string name="lock_editor_save_look">Save this look</string>
+    <string name="lock_editor_save">Save</string>
+    <string name="lock_editor_rename">Rename</string>
+    <string name="lock_editor_delete">Delete</string>
+    <string name="lock_editor_look_name">Name</string>
+    <string name="lock_editor_delete_title">Delete this look?</string>
+    <string name="lock_editor_delete_message">The lock screen stays as it is. The look and its copy of the wallpaper are gone.</string>
+    <string name="lock_editor_looks_info">Choose a look to see it above, or swipe over the picture. Templates keep your wallpaper. You can save up to <xliff:g id="count" example="20">%1$d</xliff:g> looks.</string>
+    <string name="lock_editor_looks_full">You have <xliff:g id="count" example="20">%1$d</xliff:g> saved looks. Delete one to save another.</string>
+    <!-- Names of the looks [CHAR LIMIT=20]. The lock screen from before the first look -->
+    <string name="lock_look_before">Before</string>
+    <string name="lock_look_default">Default</string>
+    <string name="lock_look_small">Small clock</string>
+    <string name="lock_look_stacked">Stacked</string>
+    <string name="lock_look_tall">Tall</string>
+    <string name="lock_look_magazine">Magazine</string>
+    <string name="lock_look_frame">Frame</string>
+    <string name="lock_look_analog">Analog</string>
+    <string name="lock_look_text">Text</string>
+    <string name="lock_look_controls">With controls</string>
+    <!-- Groups of clocks [CHAR LIMIT=16] -->
+    <string name="lock_editor_clocks_favorites">Favorites</string>
+    <string name="lock_editor_clocks_simple">Simple</string>
+    <string name="lock_editor_clocks_big">Big</string>
+    <string name="lock_editor_clocks_magazine">Magazine</string>
+    <string name="lock_editor_clocks_analog">Analog</string>
+    <string name="lock_editor_clocks_fun">Fun</string>
+    <string name="lock_editor_no_favorites">Choose a clock and tap the star next to its name.</string>
+    <string name="lock_editor_favorite">Favorite</string>
+    <string name="lock_editor_font_info">The picture shows the new font after you apply it.</string>
+    <string name="lock_editor_choose_picture">Choose a picture</string>
+    <string name="lock_editor_choose_picture_summary">For the lock screen only</string>
+    <string name="lock_editor_depth_summary">Puts the subject of the wallpaper in front of the clock. If there is none yet, it is cut out after you apply.</string>
+    <!-- Opens the app of the phone for wallpapers -->
+    <string name="lock_editor_wallpaper_picker">Wallpaper and style</string>
+    <string name="lock_editor_system_lock_screen">Lock screen and always-on display</string>
+    <!-- Header of links to the pages with all options, which store at once -->
+    <string name="lock_editor_more">More options</string>
+    <string name="lock_editor_discard_title">Discard your changes?</string>
+    <string name="lock_editor_discard_message">The lock screen stays as it is.</string>
+    <string name="lock_editor_discard">Discard</string>
+    <string name="lock_editor_applied">Lock screen changed</string>
+    <string name="lock_editor_partly">Some parts could not be applied. Try again.</string>
+    <string name="lock_editor_no_wallpaper">The wallpaper could not be set, so nothing was changed.</string>
+    <string name="lock_editor_no_before">The lock screen could not be saved first, so nothing was changed. Check the free storage.</string>
+    <string name="lock_editor_not_saved">This did not work. Check the free storage.</string>
+    <string name="lock_editor_no_picture">The picture cannot be opened</string>
 </resources>
