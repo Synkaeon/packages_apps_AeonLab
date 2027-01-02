@@ -866,6 +866,7 @@
         <item>@string/ls_media_art_filter_tint</item>
         <item>@string/ls_media_art_filter_invert</item>
         <item>@string/ls_media_art_filter_grayblur</item>
+        <item>@string/ls_media_art_filter_pixelation</item>
     </string-array>
 
     <string-array name="ls_media_art_filter_values" translatable="false">
@@ -876,6 +877,7 @@
         <item>4</item>
         <item>5</item>
         <item>6</item>
+        <item>7</item>
     </string-array>
 
     <!-- QS Tiles Shape -->
