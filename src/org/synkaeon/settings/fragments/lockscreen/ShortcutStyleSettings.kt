@@ -8,13 +8,13 @@ package org.synkaeon.settings.fragments.lockscreen
 import android.os.Bundle
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
 /** The look of the two shortcuts at the bottom of the lock screen. */
 @SearchIndexable
-class ShortcutStyleSettings : SettingsPreferenceFragment() {
+class ShortcutStyleSettings : AeonLabPageFragment() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.lockscreen_shortcut_settings, rootKey)

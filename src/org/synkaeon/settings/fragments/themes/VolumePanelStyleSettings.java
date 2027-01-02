@@ -18,11 +18,11 @@ import androidx.preference.Preference;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.utils.PreviewStage;
 import org.synkaeon.settings.widget.StyleThumbs;
 
@@ -32,7 +32,7 @@ import org.synkaeon.settings.widget.StyleThumbs;
  * and picking any other style turns it off.
  */
 @SearchIndexable
-public class VolumePanelStyleSettings extends SettingsPreferenceFragment implements
+public class VolumePanelStyleSettings extends AeonLabPageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String KEY_VOLUME_PANEL_STYLE = "volume_panel_style";

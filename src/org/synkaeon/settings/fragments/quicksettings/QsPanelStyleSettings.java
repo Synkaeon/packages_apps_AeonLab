@@ -20,11 +20,11 @@ import androidx.preference.TwoStatePreference;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.fragments.themes.ShadeStyleLock;
 import org.synkaeon.settings.widget.StyleThumbs;
 
@@ -33,7 +33,7 @@ import java.util.ArrayList;
 import org.synkaeon.settings.utils.PreviewStage;
 
 @SearchIndexable
-public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
+public class QsPanelStyleSettings extends AeonLabPageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String KEY_COS_SHADE = "cos_shade";

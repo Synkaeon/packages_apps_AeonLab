@@ -36,7 +36,6 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.Date;
@@ -44,12 +43,13 @@ import java.util.Date;
 import lineageos.preference.LineageSystemSettingListPreference;
 import lineageos.providers.LineageSettings;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.PageHeroPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 
 @SearchIndexable
-public class Clock extends SettingsPreferenceFragment
+public class Clock extends AeonLabPageFragment
             implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "Clock";

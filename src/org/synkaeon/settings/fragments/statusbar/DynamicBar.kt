@@ -20,15 +20,15 @@ import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.fragments.themes.ShadeStyleLock
 import org.synkaeon.settings.utils.DeviceUtils
 import org.json.JSONArray
 
 @SearchIndexable
-class DynamicBar : SettingsPreferenceFragment() {
+class DynamicBar : AeonLabPageFragment() {
 
     private val resolver: ContentResolver
         get() = requireContext().contentResolver

@@ -31,19 +31,27 @@ public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
 
     public QsTileColumnsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        try {
-            final boolean isRows = Settings.System.QS_TILES_ROWS.equals(getKey())
-                    || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(getKey());
-            final Resources res = getSystemUiResources(context,
-                    Settings.System.QS_TILES_COLUMNS_LANDSCAPE.equals(getKey())
-                            || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(getKey()));
-            final int count = isRows
-                    ? res.getInteger(id(res, "quick_settings_paginated_grid_num_rows", "integer"))
-                    : getSystemUiColumns(context, res);
+        final int count = getDefaultCount(context, getKey());
+        if (count > 0) {
             setMax(Math.max(getMax(), count));
             setDefaultValue(count);
+        }
+    }
+
+    /** The columns or rows that SystemUI has for {@code key} while it is not set, 0 if unknown. */
+    public static int getDefaultCount(Context context, String key) {
+        try {
+            final boolean isRows = Settings.System.QS_TILES_ROWS.equals(key)
+                    || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(key);
+            final Resources res = getSystemUiResources(context,
+                    Settings.System.QS_TILES_COLUMNS_LANDSCAPE.equals(key)
+                            || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(key));
+            return isRows
+                    ? res.getInteger(id(res, "quick_settings_paginated_grid_num_rows", "integer"))
+                    : getSystemUiColumns(context, res);
         } catch (NameNotFoundException | Resources.NotFoundException e) {
             Log.w(TAG, "No default count in SystemUI", e);
+            return 0;
         }
     }
 

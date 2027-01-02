@@ -31,7 +31,6 @@ import androidx.preference.PreferenceCategory;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.internal.util.synkaeon.VibrationUtils;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -39,13 +38,14 @@ import lineageos.preference.SystemSettingMainSwitchPreference;
 
 import java.io.File;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.preferences.WallpaperPreviewPreference;
 
 @SearchIndexable
-public class LockGlympsSettings extends SettingsPreferenceFragment
+public class LockGlympsSettings extends AeonLabPageFragment
         implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "LockGlympsSettings";

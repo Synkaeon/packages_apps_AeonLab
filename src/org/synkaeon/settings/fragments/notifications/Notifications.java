@@ -18,14 +18,14 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.utils.PreferenceUtils;
 
 @SearchIndexable
-public class Notifications extends SettingsPreferenceFragment implements
+public class Notifications extends AeonLabPageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "Notifications";

@@ -13,12 +13,12 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
 @SearchIndexable
-class ColorOSExperienceSettings : SettingsPreferenceFragment() {
+class ColorOSExperienceSettings : AeonLabPageFragment() {
 
     private lateinit var master: SwitchPreferenceCompat
     private lateinit var pile: SwitchPreferenceCompat

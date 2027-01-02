@@ -17,13 +17,13 @@ import android.provider.Settings
 import com.android.internal.graphics.EdgeLightRenderer
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import androidx.preference.Preference
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
 @SearchIndexable
-class EdgeLightSettings : SettingsPreferenceFragment() {
+class EdgeLightSettings : AeonLabPageFragment() {
 
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
         override fun onChange(selfChange: Boolean) {

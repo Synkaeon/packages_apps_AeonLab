@@ -22,15 +22,15 @@ import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.CustomSeekBarPreference;
 import org.synkaeon.settings.utils.SystemUtils;
 
 @SearchIndexable
-public class Wallpaper extends SettingsPreferenceFragment 
+public class Wallpaper extends AeonLabPageFragment 
             implements Preference.OnPreferenceChangeListener {
     public static final String TAG = "Wallpaper";
     

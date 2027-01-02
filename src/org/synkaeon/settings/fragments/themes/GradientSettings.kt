@@ -14,14 +14,14 @@ import androidx.preference.Preference
 import androidx.preference.Preference.OnPreferenceChangeListener
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.preferences.SystemSettingListPreference
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference
 
 @SearchIndexable
-class GradientSettings : SettingsPreferenceFragment() {
+class GradientSettings : AeonLabPageFragment() {
 
     private lateinit var colorModePref: SystemSettingListPreference
     private lateinit var startColorPref: SystemSettingColorPickerPreference

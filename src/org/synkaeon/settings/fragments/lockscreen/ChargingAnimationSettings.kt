@@ -38,11 +38,11 @@ import androidx.preference.ListPreference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.internal.util.synkaeon.VibrationUtils
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.Utils
 import com.android.settingslib.search.SearchIndexable
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.ChargingStyleView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.HyperBubblesView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.HyperRingsView
@@ -52,7 +52,7 @@ import org.synkaeon.settings.fragments.lockscreen.chargingstyles.SuperChargeView
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
 
 @SearchIndexable
-class ChargingAnimationSettings : SettingsPreferenceFragment(),
+class ChargingAnimationSettings : AeonLabPageFragment(),
     Preference.OnPreferenceChangeListener {
 
     private var animationStylePref: ListPreference? = null

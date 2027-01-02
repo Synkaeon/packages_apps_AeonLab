@@ -37,18 +37,18 @@ import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
 
 import java.io.File
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.preferences.showConfirmDialog
 import org.synkaeon.settings.utils.ImageUtils
 import org.synkaeon.settings.utils.WallpaperSubjectExtractorService
 
 @SearchIndexable
-class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChangeListener {
+class WallpaperDepth : AeonLabPageFragment(), Preference.OnPreferenceChangeListener {
 
     private var mDepthWallpaperCustomImagePicker: Preference? = null
     private var mExtractNowPref: Preference? = null

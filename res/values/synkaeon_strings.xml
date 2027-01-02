@@ -2208,4 +2208,20 @@
     <string name="keywords_cutout_progress">notch, punch hole, camera hole, circle, download progress, battery ring</string>
     <string name="keywords_liquid_glass">transparent, translucent, blur, frosted, refraction</string>
     <string name="keywords_edge_light">edge lighting, screen border, glow, notification light</string>
+
+    <!-- Reset of a page. Menu item of a page of Aeon Lab [CHAR LIMIT=40] -->
+    <string name="reset_page">Reset this page</string>
+    <!-- Title of the question before the options of one page are reset [CHAR LIMIT=60] -->
+    <string name="reset_page_question">Reset this page?</string>
+    <!-- Title of the question before the options of all pages are reset [CHAR LIMIT=60] -->
+    <string name="reset_all_question">Reset every changed option?</string>
+    <!-- Title of the question before one option is reset [CHAR LIMIT=60] -->
+    <string name="reset_option_question">Reset this option?</string>
+    <!-- The last line of the list when more options are reset than it names -->
+    <string name="reset_more">and <xliff:g id="count" example="4">%1$d</xliff:g> more</string>
+    <!-- What a reset never removes -->
+    <string name="reset_keeps">Pictures, your own texts and lists of apps stay.</string>
+    <!-- Shown when a page has nothing to reset -->
+    <string name="reset_nothing_changed">Everything here has its default</string>
+    <string name="reset_failed">Some options could not be reset</string>
 </resources>

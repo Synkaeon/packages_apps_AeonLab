@@ -20,12 +20,12 @@ import android.os.Bundle
 import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
 @SearchIndexable
-class DynamicIslandSettings : SettingsPreferenceFragment() {
+class DynamicIslandSettings : AeonLabPageFragment() {
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)

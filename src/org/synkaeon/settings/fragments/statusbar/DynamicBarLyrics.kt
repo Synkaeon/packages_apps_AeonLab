@@ -20,12 +20,12 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
 @SearchIndexable
-class DynamicBarLyrics : SettingsPreferenceFragment() {
+class DynamicBarLyrics : AeonLabPageFragment() {
 
     private var language = LANGUAGE_ORIGINAL
     private var languagesIntent: PendingIntent? = null

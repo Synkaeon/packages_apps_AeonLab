@@ -39,13 +39,13 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.ButtonPreference;
 
 import lineageos.preference.SystemSettingMainSwitchPreference;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference;
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
 
@@ -56,7 +56,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @SearchIndexable
-public class LockScreenWidgets extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
+public class LockScreenWidgets extends AeonLabPageFragment implements Preference.OnPreferenceChangeListener {
 
     public static final String TAG = "LockScreenWidgets";
 
