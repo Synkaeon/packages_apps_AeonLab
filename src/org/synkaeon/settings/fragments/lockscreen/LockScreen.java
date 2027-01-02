@@ -66,6 +66,7 @@ public class LockScreen extends TilePageFragment implements
     private SwitchPreferenceCompat mSmartspace;
     private SwitchPreferenceCompat mWeather;
     private ListPreference mNotificationLayout;
+    private AodPreferences mAod;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -116,6 +117,8 @@ public class LockScreen extends TilePageFragment implements
 
         mNotificationLayout = findPreference(KEY_NOTIFICATION_LAYOUT);
         mNotificationLayout.setOnPreferenceChangeListener(this);
+
+        mAod = new AodPreferences(context, getPreferenceScreen());
 
         updateWeatherSettings();
     }
@@ -195,6 +198,7 @@ public class LockScreen extends TilePageFragment implements
         updateWeatherSettings();
         updateCreateMyWidget();
         updateNotificationLayout();
+        mAod.update();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 
@@ -229,6 +233,8 @@ public class LockScreen extends TilePageFragment implements
                     if (!isCreateMyWidgetAvailable(context)) {
                         keys.add(KEY_CREATE_MY_WIDGET);
                     }
+
+                    keys.addAll(AodPreferences.nonIndexableKeys(context));
 
                     return keys;
                 }

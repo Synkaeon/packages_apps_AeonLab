@@ -2133,6 +2133,16 @@
     <string name="lockscreen_shortcut_style_summary">Look of the two shortcuts at the bottom of the lock screen</string>
     <string name="lockscreen_shortcut_style_icon">Icon only</string>
 
+    <!-- Always-on display -->
+    <string name="aod_category">Always-on display</string>
+    <string name="aod_is_off">Turn on the always-on display in the lock screen settings first</string>
+    <string name="aod_show_mode_title">When to show</string>
+    <string name="aod_show_mode_always">Always</string>
+    <string name="aod_show_mode_tap">10 seconds after a tap</string>
+    <string name="aod_show_mode_lift">10 seconds after lifting the phone</string>
+    <string name="aod_show_mode_tap_or_lift">10 seconds after a tap or lifting the phone</string>
+    <string name="aod_show_mode_notifications">10 seconds for new notifications</string>
+
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>
     <string name="lockscreen_notification_layout_cards">Cards</string>

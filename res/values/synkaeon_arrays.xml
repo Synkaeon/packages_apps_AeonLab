@@ -1667,6 +1667,19 @@
         <item>3</item>
     </string-array>
 
+    <!-- The page leaves out what the device cannot do -->
+    <string-array name="aod_show_mode_entries" translatable="false">
+        <item>@string/aod_show_mode_always</item>
+        <item>@string/aod_show_mode_tap_or_lift</item>
+        <item>@string/aod_show_mode_notifications</item>
+    </string-array>
+
+    <string-array name="aod_show_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
     <string-array name="lockscreen_notification_layout_entries" translatable="false">
         <item>@string/lockscreen_notification_layout_cards</item>
         <item>@string/lockscreen_notification_layout_pile</item>
