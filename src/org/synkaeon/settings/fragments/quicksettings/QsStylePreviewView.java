@@ -499,10 +499,14 @@ public class QsStylePreviewView extends View {
                 mFill = 0xEBFFFFFF;
                 break;
             default:
-                mChip = 0x40000000;
+                mActive = night ? 0xFFD5D5D5 : 0xFFFCFCFF;
+                mInkOnActive = 0xD9252528;
+                mChip = night ? 0x40FFFFFF : 0x40000000;
+                mFill = night ? 0xFFE5E5E5 : Color.WHITE;
+                mFillInk = 0xFF252525;
                 break;
         }
-        mInkOff = mStyle == ONEUI ? alpha(mInk, .6f) : mInk;
+        mInkOff = mStyle == ONEUI ? 0x80FCFCFF : mInk;
     }
 
     /** The palettes of NothingQsColors.kt. */
@@ -679,44 +683,48 @@ public class QsStylePreviewView extends View {
     // sliders with a round button each, then the media pill.
     private void drawOneUi(Canvas canvas) {
         final float side = panelSide();
-        final float cell = 85.7f;
-        final float height = 84.7f;
-        final float wide = cell * 2 + 12;
-        final float width = wide * 2 + 12;
+        final float gap = 8;
+        final float cell = 88.9f;
+        final float height = 80.8f;
+        final float wide = cell * 2 + gap;
+        final float width = wide * 2 + gap;
+        final float card = height * 2 + gap;
         float y = 0;
 
         for (int i = WIFI; i <= BLUETOOTH; i++) {
-            wideTile(canvas, i, side + i * (wide + 12), y, wide, height, 55, 33);
+            wideTile(canvas, i, side + i * (wide + gap), y, wide, height, 55, 33);
         }
-        y += height + 13;
-        surface(canvas, side, y, width, 183, 36);
+        y += height + gap;
+        surface(canvas, side, y, width, card, 40);
         for (int k = 0; k < 8; k++) {
-            roundTile(canvas, MODES + k, side + 53.5f + (k % 4) * 91, y + 60 + (k / 4) * 62, 24.5f,
-                    29);
+            roundTile(canvas, MODES + k, side + width * (k % 4 + .5f) / 4,
+                    y + card / 2 + (k < 4 ? -35 : 35), 24, 29);
         }
-        mPaint.setColor(alpha(mInk, .6f));
-        round(canvas, side + width / 2 - 15, y + 173, side + width / 2 + 15, y + 176, 1.5f);
+        mPaint.setColor(alpha(mInk, .5f));
+        round(canvas, side + width / 2 - 15, y + card - 10, side + width / 2 + 15, y + card - 7,
+                1.5f);
 
-        y += 183 + 20;
-        final float sliderWidth = 281;
-        final float button = side + width - 38.5f;
+        y += card + gap;
+        final float sliderWidth = cell * 3 + gap * 2;
+        final float sliderHeight = 72.7f;
+        final float button = side + width - cell / 2;
+        final float buttonRadius = 35.4f;
         for (int k = 0; k < 2; k++) {
-            surface(canvas, side, y, sliderWidth, 71, 35.5f);
+            final float middle = y + height / 2;
+            final float top = middle - sliderHeight / 2;
+            surface(canvas, side, top, sliderWidth, sliderHeight, sliderHeight / 2);
             mPaint.setColor(mFill);
-            round(canvas, side, y, side + sliderWidth * (k == 0 ? .73f : .67f), y + 71, 35.5f);
-            icon(canvas, k == 0 ? BRIGHTNESS : VOLUME, side + 36, y + 35.5f, 28, mFillInk);
-            final boolean on = k == 1;
-            if (on) {
-                mPaint.setColor(mActive);
-                canvas.drawCircle(d(button), d(y + 35.5f), d(38.5f), mPaint);
-            } else {
-                surface(canvas, button - 38.5f, y - 3, 77, 77, 38.5f);
-            }
-            icon(canvas, on ? VIBRATE : DARK, button, y + 35.5f, 36, on ? mInkOnActive : mInk);
-            y += 98;
+            round(canvas, side, top, side + sliderWidth * (k == 0 ? .73f : .67f),
+                    top + sliderHeight, sliderHeight / 2);
+            icon(canvas, k == 0 ? BRIGHTNESS : VOLUME, side + 36, middle, 28, mFillInk);
+            // Dark mode shows its state, and the sound mode is on unless it is silent.
+            final boolean on = k == 1 || isNight();
+            tileSurface(canvas, button - buttonRadius, middle - buttonRadius, buttonRadius * 2,
+                    buttonRadius * 2, buttonRadius, on);
+            icon(canvas, k == 1 ? VIBRATE : DARK, button, middle, 36, on ? mInkOnActive : mInk);
+            y += height + gap;
         }
 
-        y -= 7;
         mediaRow(canvas, side, y, width, height, height / 2);
     }
 
