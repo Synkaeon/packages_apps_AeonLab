@@ -118,7 +118,7 @@ public class QsStylePreviewView extends View {
         "qs_auto_rotate_icon_on", "qs_flashlight_icon_off", "qs_battery_saver_icon_off",
         "ic_alarm", "qs_screen_record_icon_off", "qs_hotspot_icon_off",
         "qs_light_dark_theme_icon_off", "ic_qs_brightness_auto_on", "ic_volume_media",
-        "ic_coloros_brightness", "ic_coloros_volume", "ic_speaker_on",
+        null, null, "ic_speaker_on",
         "ic_volume_ringer_vibrate", "ic_speaker_mute", "ic_music_note",
     };
     private static final String[] LABELS = {
@@ -1473,7 +1473,7 @@ public class QsStylePreviewView extends View {
             final int ownIcon = ownIcon(i);
             if (ownIcon != 0) {
                 icon = getContext().getDrawable(ownIcon);
-            } else if (mSystemUi != null) {
+            } else if (mSystemUi != null && name != null) {
                 int id = mSystemUi.getResources().getIdentifier(name, "drawable", SYSTEMUI);
                 // A SystemUI without icons of its own for a style uses the common ones.
                 if (id == 0 && ICONS[i] != null) {
@@ -1509,6 +1509,9 @@ public class QsStylePreviewView extends View {
                 case ROTATE: return R.drawable.qs_style_preview_coloros_rotation;
                 case FLASHLIGHT: return R.drawable.qs_style_preview_coloros_flashlight;
                 case HOTSPOT: return R.drawable.qs_style_preview_coloros_hotspot;
+                // SystemUI draws these two in code.
+                case COLOROS_BRIGHTNESS: return R.drawable.qs_style_preview_coloros_brightness;
+                case COLOROS_VOLUME: return R.drawable.qs_style_preview_coloros_volume;
             }
         } else if (i == MODES) {
             return R.drawable.qs_style_preview_modes;
@@ -1542,7 +1545,6 @@ public class QsStylePreviewView extends View {
                 case HOTSPOT: return "ic_oneui_tile_hotspot";
                 case VIBRATE: return "ic_oneui_tile_sound_vibrate";
                 case DARK: return "lg_glyph_moon_fill";
-                case BRIGHTNESS: return "ic_coloros_brightness";
             }
         }
         return ICONS[i];

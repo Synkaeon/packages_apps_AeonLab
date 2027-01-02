@@ -15,6 +15,7 @@ import android.widget.TextView;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
+import androidx.preference.TwoStatePreference;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
@@ -24,6 +25,7 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.fragments.themes.ShadeStyleLock;
 import org.synkaeon.settings.widget.StyleThumbs;
 
 import java.util.ArrayList;
@@ -87,6 +89,18 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         mQsPanelStyle.setValue(String.valueOf(panelStyle));
         updatePanelStylePrefs(panelStyle);
         bindStyleThumbs(resolver, panelStyle);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mCosShade instanceof TwoStatePreference) {
+            // Shows what SystemUI does while the switch was never set, without setting it
+            mCosShade.setPersistent(false);
+            ((TwoStatePreference) mCosShade).setChecked(
+                    ShadeStyleLock.isCosShadeOn(getContext().getContentResolver()));
+            mCosShade.setPersistent(true);
+        }
     }
 
     @Override
@@ -267,8 +281,7 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     // within reach there while it is on.
     private boolean isCosShadeOnLiquidGlass() {
         final ContentResolver resolver = getContext().getContentResolver();
-        return Settings.Secure.getIntForUser(resolver, KEY_COS_SHADE, 0,
-                        UserHandle.USER_CURRENT) == 1
+        return ShadeStyleLock.isCosShadeOn(resolver)
                 && Settings.Secure.getIntForUser(resolver, KEY_LIQUID_GLASS, 0,
                         UserHandle.USER_CURRENT) != 0;
     }

@@ -1519,7 +1519,7 @@
     <string name="liquid_glass_style_title">Style</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch, under ColorOS experience</string>
+    <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch, under QS panel style</string>
     <string name="liquid_glass_reset_title">Reset Liquid Glass settings?</string>
     <string name="liquid_glass_reset_message">Tab bar apps are reset too. Whether Liquid Glass is on and its style are kept.</string>
     <string name="liquid_glass_refraction_title">Refraction</string>

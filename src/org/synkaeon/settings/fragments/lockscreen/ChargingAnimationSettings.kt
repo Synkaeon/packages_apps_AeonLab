@@ -140,7 +140,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
                 val style = Settings.System.getInt(
                     context.contentResolver,
                     "charging_animation_style",
-                    STYLE_PLASMA
+                    STYLE_BUBBLE_STREAM
                 )
 
                 keys.addAll(getHiddenKeysForStyle(style))
@@ -375,18 +375,15 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
         if (preference.key == "charging_animation_style") {
-            updatePreferenceVisibility()
+            // The new style is only stored after this returns
+            updatePreferenceVisibility(newValue.toString().toInt())
         }
         return true
     }
 
-    private fun updatePreferenceVisibility() {
-        val style = Settings.System.getInt(
-            contentResolver,
-            "charging_animation_style",
-            STYLE_PLASMA
-        )
-
+    private fun updatePreferenceVisibility(
+        style: Int = readInt(KEY_STYLE, STYLE_BUBBLE_STREAM)
+    ) {
         when (style) {
             STYLE_BUBBLE_STREAM -> {
                 rippleOpacityPref?.isVisible = true

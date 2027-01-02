@@ -68,6 +68,13 @@ class GradientSettings : SettingsPreferenceFragment() {
             resolver, pref.key, 0, UserHandle.USER_CURRENT
         )
         if (picked == 0) pref.setColor(accent)
+        // Reset gives the accent color of now, but is to follow it.
+        pref.onPreferenceChangeListener = OnPreferenceChangeListener { _, color ->
+            if (color == accent) {
+                Settings.System.putIntForUser(resolver, pref.key, 0, UserHandle.USER_CURRENT)
+            }
+            true
+        }
     }
 
     // Hide (rather than disable) the custom colors unless custom mode is active.
