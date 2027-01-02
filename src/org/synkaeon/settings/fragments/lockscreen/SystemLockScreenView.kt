@@ -5,6 +5,7 @@
 
 package org.synkaeon.settings.fragments.lockscreen
 
+import android.app.WallpaperColors
 import android.content.Context
 import android.graphics.PixelFormat
 import android.graphics.Point
@@ -20,6 +21,8 @@ import android.view.SurfaceView
 import android.view.View
 import android.view.ViewTreeObserver
 import com.android.settingslib.utils.ThreadUtils
+import org.json.JSONException
+import org.json.JSONObject
 
 /**
  * The lock screen as SystemUI draws it, without the wallpaper, to lie over a picture of it. It is
@@ -28,6 +31,9 @@ import com.android.settingslib.utils.ThreadUtils
  * It is drawn above the window of the page, so it only shows while nothing of the page can cover it.
  * [onShownChanged] tells when a preview that the page draws itself has to stand in: always, if
  * SystemUI gives none.
+ *
+ * With [showBelowWindow] it lies below the window instead, for a page that puts things in front of
+ * the lock screen and never covers or scrolls it.
  */
 class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView(context, attrs) {
 
@@ -42,6 +48,8 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
         }
 
     private var style: Map<String, String>? = null
+    private var extras: Extras = Extras()
+    private var isBelowWindow = false
     private var callback: Message? = null
     private var surfacePackage: SurfaceControlViewHost.SurfacePackage? = null
     /** Only the answer to the last request counts. */
@@ -63,10 +71,30 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
         alpha = 0f
     }
 
+    /**
+     * What a request has beside the settings: the [colors] of a wallpaper that is not set yet, and
+     * the [clockFace] of Google that is not chosen yet, as the picker stores it.
+     */
+    data class Extras(val colors: WallpaperColors? = null, val clockFace: String? = null)
+
+    /** Lies below the window and above other surfaces there. Call it before the view is attached. */
+    fun showBelowWindow() {
+        isBelowWindow = true
+        setZOrderOnTop(false)
+        setZOrderMediaOverlay(true)
+        alpha = 1f
+    }
+
     /** Shows the lock screen with [values], by the name of the setting, over the stored ones. */
-    fun show(values: Map<String, String>) {
-        if (values == style) return
+    @JvmOverloads
+    fun show(values: Map<String, String>, newExtras: Extras = Extras()) {
+        if (values == style && newExtras == extras) return
         style = values
+        if (newExtras != extras) {
+            // They are only read when SystemUI starts to draw
+            extras = newExtras
+            close()
+        }
         val message = callback
         if (message == null) {
             open()
@@ -83,6 +111,7 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
         } catch (e: RemoteException) {
             Log.w(TAG, "The preview of SystemUI has ended", e)
             close()
+            open()
         }
     }
 
@@ -120,6 +149,7 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
                 putInt("height", height)
                 putInt("display_id", context.displayId)
                 putBundle(KEY_STYLE, bundleOf(values))
+                putExtras(this, extras)
             }
         val number = ++request
         val resolver = context.applicationContext.contentResolver
@@ -157,7 +187,7 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
         val latest = style
         if (latest != null && latest != values) {
             style = null
-            show(latest)
+            show(latest, extras)
         }
     }
 
@@ -182,6 +212,8 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
 
     /** SystemUI does not tell when the picture has changed. */
     private fun waitUntilDrawn() {
+        // Below the window it stays, so a change does not flicker
+        if (isBelowWindow && isShownNow) return
         removeCallbacks(ready)
         isReady = false
         updateShown()
@@ -192,14 +224,15 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
         val show = isReady && !isHeldBack && isWholeInSight()
         if (show == isShownNow) return
         isShownNow = show
-        alpha = if (show) 1f else 0f
+        if (!isBelowWindow) alpha = if (show) 1f else 0f
         onShownChanged?.invoke(show)
     }
 
     private fun isWholeInSight() =
-        getGlobalVisibleRect(visibleRect) &&
-            visibleRect.width() == width &&
-            visibleRect.height() == height
+        isBelowWindow ||
+            getGlobalVisibleRect(visibleRect) &&
+                visibleRect.width() == width &&
+                visibleRect.height() == height
 
     /** SystemUI draws the screen as it is held now, and the picture always stands on a phone. */
     private fun hasScreenRatio(): Boolean {
@@ -210,6 +243,26 @@ class SystemLockScreenView(context: Context, attrs: AttributeSet?) : SurfaceView
 
     private fun bundleOf(values: Map<String, String>) =
         Bundle().apply { for ((key, value) in values) putString(key, value) }
+
+    private fun putExtras(request: Bundle, extras: Extras) {
+        extras.colors?.let { request.putParcelable("wallpaper_colors", it) }
+        val face = extras.clockFace ?: return
+        try {
+            val json = JSONObject(face)
+            val id = json.optString("clockId").ifEmpty { return }
+            request.putString("clock_id", id)
+            if (!json.isNull("seedColor")) request.putInt("seed_color", json.getInt("seedColor"))
+            val axes = json.optJSONArray("axes") ?: return
+            val style = Bundle()
+            for (i in 0 until axes.length()) {
+                val axis = axes.getJSONObject(i)
+                style.putFloat(axis.getString("key"), axis.getDouble("value").toFloat())
+            }
+            request.putBundle("clock_style", style)
+        } catch (e: JSONException) {
+            Log.w(TAG, "Not a clock of the picker", e)
+        }
+    }
 
     private companion object {
         const val TAG = "SystemLockScreenView"
