@@ -60,6 +60,7 @@ public class QsPanelStyleSettings extends AeonLabPageFragment implements
     private final QsStylePreviewView[] mQsStyleThumbs = new QsStylePreviewView[9];
     private Preference mCosShade;
     private Preference mQsColorOSMediaArtFill;
+    private Preference mQsColorOSTileColors;
     private Preference mQsNothingColorStyle;
     private Preference mQsRemixStyle;
     private final ArrayList<QsRemixLookPreference> mRemixLooks = new ArrayList<>();
@@ -80,6 +81,10 @@ public class QsPanelStyleSettings extends AeonLabPageFragment implements
             mCosShade.setOnPreferenceChangeListener(this);
         }
         mQsColorOSMediaArtFill = findPreference(KEY_QS_COLOROS_MEDIA_ART_FILL);
+        mQsColorOSTileColors = findPreference(QsStylePreviewView.KEY_COLOROS_TILE_COLORS);
+        if (mQsColorOSTileColors != null) {
+            mQsColorOSTileColors.setOnPreferenceChangeListener(this);
+        }
         mQsNothingColorStyle = findPreference(KEY_QS_NOTHING_COLOR_STYLE);
         mQsNothingColorStyle.setOnPreferenceChangeListener(this);
         mQsRemixStyle = findPreference(KEY_QS_REMIX_STYLE);
@@ -268,6 +273,9 @@ public class QsPanelStyleSettings extends AeonLabPageFragment implements
         if (mQsColorOSMediaArtFill != null) {
             mQsColorOSMediaArtFill.setVisible(isColorOS);
         }
+        if (mQsColorOSTileColors != null) {
+            mQsColorOSTileColors.setVisible(isColorOS);
+        }
         if (mQsNothingColorStyle != null) {
             mQsNothingColorStyle.setVisible(isNothingOS);
         }
@@ -296,8 +304,8 @@ public class QsPanelStyleSettings extends AeonLabPageFragment implements
         } else if (preference == mQsNothingColorStyle) {
             updatePanelStylePreviewColors(Integer.parseInt((String) newValue));
             return true;
-        } else if (preference == mCosShade) {
-            // The ColorOS pictures show the shade behind the panel. They draw after it is stored.
+        } else if (preference == mCosShade || preference == mQsColorOSTileColors) {
+            // Both previews read the new value on the next draw.
             if (mQsStylePreview != null) {
                 mQsStylePreview.invalidate();
             }

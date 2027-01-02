@@ -79,6 +79,12 @@ public class QsStylePreviewView extends View {
     public static final int NOTHING_COLORS_FLAT = 1;
     public static final int NOTHING_COLORS_TRANSLUCENT = 2;
 
+    /** The tile colors of ColorOS in Settings.System, the values of ColorOsTileColors. */
+    static final String KEY_COLOROS_TILE_COLORS = "qs_coloros_tile_colors";
+    private static final int COLOROS_COLORS_FOLLOW_SHADE = 0;
+    private static final int COLOROS_COLORS_BLUE = 1;
+    private static final int COLOROS_COLORS_COLORFUL = 2;
+
     // The width of the tiles in the Card and Remix panels, and what the slider leaves for the
     // button beside it.
     private static final float WIDTH = 380f;
@@ -149,7 +155,8 @@ public class QsStylePreviewView extends View {
     private static final int SHADE_GLASS = 1;
     private static final int SHADE_GLASS_COLOROS = 2;
     private static final int SHADE_COLOROS = 3;
-    private static final int COLOROS_BLUE = 0xFF0068FF;
+    private static final int COLOROS_BLUE = 0xFF0066FF;
+    private static final int COLOROS_WHITE = 0xCCFFFFFF;
     private static final int COLOROS_RED = 0xFFDB382C;
     private static final int HARMONY_BLUE = 0xFF0A59F7;
     private static final int HYPEROS_BLUE = 0xFF3482FF;
@@ -456,10 +463,16 @@ public class QsStylePreviewView extends View {
             case COLOROS:
                 final int shade = colorOSShade();
                 final boolean light = isColorOSLight();
-                // What is on has a color of its own in Dual Shade, on a white circle if dark.
-                mColorOSAccents = secure(Settings.Secure.DUAL_SHADE, 1) != 0;
+                final int tileColors = Settings.System.getIntForUser(
+                        getContext().getContentResolver(), KEY_COLOROS_TILE_COLORS,
+                        COLOROS_COLORS_FOLLOW_SHADE, UserHandle.USER_CURRENT);
+                // Unknown values follow the shade, as in SystemUI.
+                mColorOSAccents = tileColors == COLOROS_COLORS_COLORFUL
+                        || (tileColors != COLOROS_COLORS_BLUE
+                                && secure(Settings.Secure.DUAL_SHADE, 1) != 0);
                 mWhiteCircles = mColorOSAccents && !light;
-                mActive = mWhiteCircles ? Color.WHITE : COLOROS_BLUE;
+                mFill = COLOROS_WHITE;
+                mActive = mWhiteCircles ? COLOROS_WHITE : COLOROS_BLUE;
                 mInkOnActive = mWhiteCircles ? COLOROS_BLUE : Color.WHITE;
                 if (light) {
                     mSurface = 0x8CFFFFFF;

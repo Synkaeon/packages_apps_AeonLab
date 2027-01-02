@@ -922,6 +922,10 @@
     <string name="shade_layout_quick_pulldown_unavailable">Not available with the split shade layout</string>
     <string name="qs_coloros_media_art_fill_title">Fill media card with art</string>
     <string name="qs_coloros_media_art_fill_summary">Show the album art over the whole media card instead of a thumbnail</string>
+    <string name="qs_coloros_tile_colors_title">Tile colors</string>
+    <string name="qs_coloros_tile_colors_follow_shade">Follow shade layout</string>
+    <string name="qs_coloros_tile_colors_blue">Blue</string>
+    <string name="qs_coloros_tile_colors_colorful">Colorful</string>
     <string name="qs_nothing_color_style_title">Nothing color style</string>
     <string name="qs_nothing_color_style_flat">Nothing OS 5.0, flat</string>
     <string name="qs_nothing_color_style_translucent">Nothing OS 5.0, translucent</string>

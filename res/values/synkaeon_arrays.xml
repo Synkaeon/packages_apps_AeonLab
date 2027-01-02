@@ -1245,6 +1245,18 @@
         <item>8</item>
     </string-array>
 
+    <string-array name="qs_coloros_tile_colors_entries" translatable="false">
+        <item>@string/qs_coloros_tile_colors_follow_shade</item>
+        <item>@string/qs_coloros_tile_colors_blue</item>
+        <item>@string/qs_coloros_tile_colors_colorful</item>
+    </string-array>
+
+    <string-array name="qs_coloros_tile_colors_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
     <string-array name="qs_nothing_color_style_entries" translatable="false">
         <item>@string/qs_nothing_color_style_flat</item>
         <item>@string/qs_nothing_color_style_translucent</item>
