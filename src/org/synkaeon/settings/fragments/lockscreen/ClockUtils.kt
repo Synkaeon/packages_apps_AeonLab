@@ -148,8 +148,8 @@ object ClockUtils {
         ClockDef(81, R.layout.keyguard_clock_taller3, "Taller 3"),
         ClockDef(82, R.layout.keyguard_clock_modak, "Modak"),
         ClockDef(83, R.layout.keyguard_clock_galada, "Galada"),
-        ClockDef(84, R.layout.keyguard_clock_cos1, "COS 1"),
-        ClockDef(85, R.layout.keyguard_clock_cos2, "COS 2"),
+        ClockDef(84, R.layout.keyguard_clock_cos1, "COS 1", fixedSize = true),
+        ClockDef(85, R.layout.keyguard_clock_cos2, "COS 2", fixedSize = true),
         ClockDef(86, R.layout.keyguard_clock_neu, "Neu"),
         ClockDef(87, R.layout.keyguard_clock_neu2, "Neu2"),
         ClockDef(88, R.layout.keyguard_clock_neu3, "Neu3"),
@@ -162,6 +162,9 @@ object ClockUtils {
         ClockDef(95, R.layout.keyguard_clock_hyperos_magazine2, "HyperOS Magazine 2", fixedSize = true),
         ClockDef(96, R.layout.keyguard_clock_hyperos_frame, "HyperOS Frame", fixedSize = true),
         ClockDef(97, R.layout.keyguard_clock_hyperos_poster, "HyperOS Poster", fixedSize = true),
+        ClockDef(98, R.layout.keyguard_clock_coloros, "ColorOS", fixedSize = true),
+        ClockDef(99, R.layout.keyguard_clock_coloros_stack, "ColorOS Stacked", fixedSize = true),
+        ClockDef(100, R.layout.keyguard_clock_coloros_start, "ColorOS Start", fixedSize = true),
     )
 
     /** Position of the clock with this id in [CLOCKS], or -1 for an unknown or retired id. */
