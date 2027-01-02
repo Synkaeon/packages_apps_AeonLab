@@ -1638,6 +1638,20 @@
     </string-array>
  
     <!-- Lockscreen widget style  -->
+    <string-array name="lockscreen_shortcut_style_entries" translatable="false">
+        <item>@string/default_value</item>
+        <item>ColorOS</item>
+        <item>One UI</item>
+        <item>@string/lockscreen_shortcut_style_icon</item>
+    </string-array>
+
+    <string-array name="lockscreen_shortcut_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
     <string-array name="lockscreen_widgets_style_entries">
         <item>@string/lockscreen_widgets_style1</item>
         <item>@string/lockscreen_widgets_style2</item>

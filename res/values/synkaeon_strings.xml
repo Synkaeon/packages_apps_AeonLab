@@ -2110,6 +2110,9 @@
     <string name="ts_rkp_revocation_old">Old cached status list fetched: %1$s. Refresh is needed.</string>
 
     <!-- Lockscreen lock icon -->
+    <string name="lockscreen_shortcut_style_title">Shortcut style</string>
+    <string name="lockscreen_shortcut_style_summary">Look of the two shortcuts at the bottom of the lock screen</string>
+    <string name="lockscreen_shortcut_style_icon">Icon only</string>
     <string name="lockscreen_hide_lock_icon_title">Hide lock icon</string>
     <string name="lockscreen_hide_lock_icon_summary">Hide the lock and unlock icons on the lockscreen while keeping the fingerprint icon visible</string>
 
