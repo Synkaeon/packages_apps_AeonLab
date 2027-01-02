@@ -177,6 +177,9 @@ public class QsStylePreviewView extends View {
     // The bright accent the newer Remix looks fill with, and the ink on it.
     private final int mVivid;
     private final int mVividInk;
+    // The text of HyperOS, null where the user has picked a font of their own.
+    private final Typeface mHyperOsText;
+    private final Typeface mHyperOsTitle;
     private final float mDensity;
     // The corner radius of the thumbnails.
     private final float mCardRadius;
@@ -221,6 +224,8 @@ public class QsStylePreviewView extends View {
         mSoftLight = context.getColor(android.R.color.system_neutral1_800);
         mShadeLight = context.getColor(android.R.color.system_accent2_200);
         mShadeDark = context.getColor(android.R.color.system_accent2_800);
+        mHyperOsText = hyperOsFont(400);
+        mHyperOsTitle = hyperOsFont(500);
         Context systemUi = null;
         try {
             systemUi = context.createPackageContext(SYSTEMUI, 0);
@@ -1557,6 +1562,18 @@ public class QsStylePreviewView extends View {
         icon.draw(canvas);
     }
 
+    /** Google Sans Flex as wide as the font of HyperOS, as in HyperOsQs.kt of SystemUI. */
+    private static Typeface hyperOsFont(int weight) {
+        final Typeface flex = Typeface.create("google-sans-flex", Typeface.NORMAL);
+        if (flex != Typeface.getSystemTypeface("google-sans-flex")) {
+            return null;
+        }
+        final Paint paint = new Paint();
+        paint.setTypeface(Typeface.create(flex, weight, false));
+        paint.setFontVariationSettings("'wght' " + weight + ", 'wdth' 105");
+        return paint.getTypeface();
+    }
+
     /** One line of text starting at x, or centered on it. */
     private void label(Canvas canvas, String text, float x, float baseline, float width,
             float size, boolean bold, int color, boolean centered) {
@@ -1564,7 +1581,12 @@ public class QsStylePreviewView extends View {
             return;
         }
         mText.setTextSize(d(size));
-        mText.setTypeface(bold ? MEDIUM : Typeface.DEFAULT);
+        if (mStyle == HYPEROS && mHyperOsText != null) {
+            mText.setTextSize(d(size * 1.03f));
+            mText.setTypeface(bold ? mHyperOsTitle : mHyperOsText);
+        } else {
+            mText.setTypeface(bold ? MEDIUM : Typeface.DEFAULT);
+        }
         mText.setColor(color);
         final CharSequence fitted = TextUtils.ellipsize(text, mText, d(width),
                 TextUtils.TruncateAt.END);
