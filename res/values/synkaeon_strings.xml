@@ -255,6 +255,8 @@
     <string name="lockscreen_custom_clock_frame_margin_top_title">Top margin</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Adjust the height of custom clock style</string>
     <string name="lockscreen_custom_clock_color_mode_title">Color mode</string>
+    <string name="lockscreen_clock_color_auto">Match wallpaper</string>
+    <string name="lockscreen_clock_color_white">White</string>
     <string name="lockscreen_custom_clock_aod_anim_title">AOD animation</string>
     <string name="lockscreen_custom_clock_aod_anim_summary">Enable AOD animation for custom clock style</string>
     <string name="lockscreen_custom_clock_wobble_on_charge_title">Wobble charging effect</string>

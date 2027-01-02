@@ -49,6 +49,9 @@ object AeonLabBackupManager {
     private const val NS_LINEAGE_SECURE = "lineage_secure"
     private const val NS_SYSPROP = "sysprop"
 
+    private const val CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode"
+    private const val CLOCK_COLOR_STEP_DONE = "lock_screen_custom_clock_color_step_done"
+
     private val NAMESPACES = listOf(
         NS_SYSTEM,
         NS_SECURE,
@@ -145,6 +148,7 @@ object AeonLabBackupManager {
             "dual_shade_full_width_landscape",
             "dual_shade_swap_sides",
             Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+            CLOCK_COLOR_STEP_DONE,
             Settings.Secure.SHADE_COLOR_STYLE,
             Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES,
             Settings.Secure.CUSTOM_SPOOF_PROFILES,
@@ -446,6 +450,9 @@ object AeonLabBackupManager {
         var restored = 0
         var failed = 0
 
+        keepWhiteOfOldBackup(backup.entries[NS_SECURE].orEmpty())?.let {
+            writeSetting(resolver, NS_SECURE, it, "default")
+        }
         for ((ns, values) in backup.entries) {
             val allowlist = knownKeys[ns].orEmpty()
             for ((key, value) in values) {
@@ -461,6 +468,18 @@ object AeonLabBackupManager {
         startServices(context)
         return RestoreResult(restored = restored, failed = failed)
     }
+
+    /**
+     * A clock without a color was white until the clocks could match the wallpaper. Backups from
+     * then do not have the key that SystemUI stores since, see its CustomClockSettings. Returns the
+     * setting that has to become "default", or null.
+     */
+    private fun keepWhiteOfOldBackup(secure: Map<String, String>): String? =
+        CLOCK_COLOR_MODE.takeIf {
+            secure[Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE].let { it != null && it != "0" } &&
+                it !in secure &&
+                CLOCK_COLOR_STEP_DONE !in secure
+        }
 
     /** Services that their switches start, and that otherwise only start with the phone. */
     private fun startServices(context: Context) {
