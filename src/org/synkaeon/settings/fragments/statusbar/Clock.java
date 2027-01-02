@@ -24,6 +24,7 @@ import android.content.IntentFilter;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.view.Menu;
 
@@ -100,8 +101,15 @@ public class Clock extends SettingsPreferenceFragment
         mClockDateStyle.setOnPreferenceChangeListener(this);
 
         mClockDateFormat = (ListPreference) findPreference(CLOCK_DATE_FORMAT);
-        if (mClockDateFormat.getValue() == null) {
+        // The preference keeps a copy of its own, which a restored backup does not change.
+        final String dateFormat = Settings.System.getStringForUser(resolver,
+                Settings.System.STATUS_BAR_CLOCK_DATE_FORMAT, UserHandle.USER_CURRENT);
+        if (TextUtils.isEmpty(dateFormat)) {
             mClockDateFormat.setValue("EEE");
+        } else if (mClockDateFormat.findIndexOfValue(dateFormat) >= 0) {
+            mClockDateFormat.setValue(dateFormat);
+        } else {
+            mClockDateFormat.setValueIndex(CUSTOM_CLOCK_DATE_FORMAT_INDEX);
         }
         parseClockDateFormats();
         mClockDateFormat.setEnabled(dateDisplay > 0);

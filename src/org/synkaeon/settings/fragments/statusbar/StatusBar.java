@@ -175,6 +175,7 @@ public class StatusBar extends TilePageFragment implements
         }
 
         mClockChip = findPreference(KEY_CLOCK_CHIP);
+        mClockChip.setOnPreferenceChangeListener(this);
         updateClockChipSummary();
 
         mClockChipGradientColorMode = (SystemSettingListPreference)
@@ -595,9 +596,12 @@ public class StatusBar extends TilePageFragment implements
                 break;
             case PULLDOWN_DIR_LEFT:
             case PULLDOWN_DIR_RIGHT:
+                // The values mean the end and the start of the status bar.
+                final boolean isRtl = getResources().getConfiguration().getLayoutDirection()
+                        == View.LAYOUT_DIRECTION_RTL;
                 summary = getResources().getString(
                     R.string.status_bar_quick_qs_pulldown_summary,
-                    getResources().getString(value == PULLDOWN_DIR_LEFT
+                    getResources().getString((value == PULLDOWN_DIR_LEFT) != isRtl
                         ? R.string.status_bar_quick_qs_pulldown_summary_left
                         : R.string.status_bar_quick_qs_pulldown_summary_right));
                 break;
