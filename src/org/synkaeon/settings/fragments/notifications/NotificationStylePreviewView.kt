@@ -90,13 +90,13 @@ class NotificationStylePreviewView @JvmOverloads constructor(
         val corner = when (headsUp) {
             COLOR_OS -> 16f
             ONE_UI -> 36f
-            HYPER_OS -> 22f
+            HYPER_OS -> 24f
             else -> 28f
         }
         val fill = when (headsUp) {
             COLOR_OS -> pick(0xCCFFFFFF, 0xCC333333)
-            ONE_UI -> pick(0xD9FCFCFF, 0xD92C2D31)
-            HYPER_OS -> pick(0xD9FAFAFA, 0xD9242528)
+            ONE_UI -> pick(0xA6FCFCFF, 0xA6262628)
+            HYPER_OS -> pick(0xF3FAFAFA, 0xF7171717)
             else -> stockCard
         }
         drawCard(canvas, 10f, 48f, corner, corner, fill, headsUp, 110f)
@@ -106,13 +106,13 @@ class NotificationStylePreviewView @JvmOverloads constructor(
         val corner = when (cards) {
             COLOR_OS -> 16f
             ONE_UI -> 36f
-            HYPER_OS -> 28f
+            HYPER_OS -> 24f
             else -> 28f
         }
         val fill = when (cards) {
             COLOR_OS -> pick(0xCCFFFFFF, 0xCC333333)
-            ONE_UI -> pick(0x8CFFFFFF, 0x24FFFFFF)
-            HYPER_OS -> pick(0xF3FAFAFA, 0xF7242528)
+            ONE_UI -> pick(0x8CFFFFFF, 0x4D000000)
+            HYPER_OS -> pick(0xF3FAFAFA, 0xF7171717)
             else -> stockCard
         }
         val isStock = cards == STOCK
@@ -137,8 +137,14 @@ class NotificationStylePreviewView @JvmOverloads constructor(
         canvas.drawPath(path, paint)
 
         val middle = top + height / 2f
+        val icon = when (style) {
+            COLOR_OS -> 9f
+            ONE_UI -> 12f
+            HYPER_OS -> 10.5f
+            else -> 11f
+        }
         paint.color = accent
-        canvas.drawCircle(MARGIN + 25f, middle, 11f, paint)
+        canvas.drawCircle(MARGIN + 25f, middle, icon, paint)
         drawLine(canvas, MARGIN + 46f, middle - 9f, textWidth * .6f, 6f, text(style), 230)
         drawLine(canvas, MARGIN + 46f, middle + 3f, textWidth, 5f, text(style), 120)
     }
@@ -146,8 +152,8 @@ class NotificationStylePreviewView @JvmOverloads constructor(
     private fun drawToast(canvas: Canvas) {
         val fill = when (toast) {
             COLOR_OS -> pick(0xFFFFFFFF, 0xFF333333)
-            ONE_UI -> pick(0xFFFCFCFF, 0xFF34353A)
-            HYPER_OS -> pick(0xFFFAFAFA, 0xFF2C2E32)
+            ONE_UI -> ONE_UI_TOAST
+            HYPER_OS -> pick(0xFFFAFAFA, 0xFF1C1C1F)
             else -> stockCard
         }
         val corner = when (toast) {
@@ -161,7 +167,9 @@ class NotificationStylePreviewView @JvmOverloads constructor(
         canvas.drawRoundRect(rect, minOf(corner, 13.5f), minOf(corner, 13.5f), paint)
         paint.color = accent
         canvas.drawCircle(rect.left + 17f, rect.centerY(), if (toast == COLOR_OS) 6f else 7f, paint)
-        drawLine(canvas, rect.left + 31f, rect.centerY() - 2.5f, 68f, 5f, text(toast), 200)
+        // The one of One UI is dark in both themes.
+        val color = if (toast == ONE_UI) LIGHT_TEXT else text(toast)
+        drawLine(canvas, rect.left + 31f, rect.centerY() - 2.5f, 68f, 5f, color, 200)
     }
 
     private fun drawLine(
@@ -175,7 +183,7 @@ class NotificationStylePreviewView @JvmOverloads constructor(
     }
 
     private fun text(style: Int): Int =
-        if (style == STOCK) stockText else pick(0xFF17181B, 0xFFF5F5F8)
+        if (style == STOCK) stockText else if (night) LIGHT_TEXT else DARK_TEXT
 
     private fun pick(light: Long, dark: Long): Int = (if (night) dark else light).toInt()
 
@@ -190,6 +198,9 @@ class NotificationStylePreviewView @JvmOverloads constructor(
         private const val AREA_HEIGHT = 200f
         private const val MARGIN = 14f
         private const val OPAQUE = 0xFF000000.toInt()
+        private const val DARK_TEXT = 0xFF17181B.toInt()
+        private const val LIGHT_TEXT = 0xFFF5F5F8.toInt()
+        private const val ONE_UI_TOAST = 0xE647474A.toInt()
         private val DAY_BACKDROP =
             intArrayOf(0xFFE7B899.toInt(), 0xFF8FA9B0.toInt(), 0xFF587A86.toInt())
         private val NIGHT_BACKDROP =
