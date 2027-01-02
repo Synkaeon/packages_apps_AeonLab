@@ -73,6 +73,33 @@
             android:fragment="org.synkaeon.settings.fragments.themes.SettingsLookSettings"
             settings:searchable="false" />
 
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="status_bar_battery_look"
+            android:title="@string/system_style_part_status_bar_battery"
+            android:dialogTitle="@string/system_style_part_status_bar_battery"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="status_bar_signal_look"
+            android:title="@string/system_style_part_status_bar_signal"
+            android:dialogTitle="@string/system_style_part_status_bar_signal"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="status_bar_clock_look"
+            android:title="@string/system_style_part_status_bar_clock"
+            android:dialogTitle="@string/system_style_part_status_bar_clock"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!-- Not part of a style, as they restart apps -->

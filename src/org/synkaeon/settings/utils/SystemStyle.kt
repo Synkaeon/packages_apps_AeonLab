@@ -125,7 +125,10 @@ enum class NewStylePart(val setting: String, @StringRes val title: Int) {
     HEADS_UP("heads_up_card_style", R.string.system_style_part_heads_up),
     TOAST("toast_style", R.string.system_style_part_toast),
     POWER_MENU("power_menu_style", R.string.power_menu_title),
-    SETTINGS_LOOK("settings_look", R.string.settings_look_title);
+    SETTINGS_LOOK("settings_look", R.string.settings_look_title),
+    STATUS_BAR_BATTERY("status_bar_battery_look", R.string.system_style_part_status_bar_battery),
+    STATUS_BAR_SIGNAL("status_bar_signal_look", R.string.system_style_part_status_bar_signal),
+    STATUS_BAR_CLOCK("status_bar_clock_look", R.string.system_style_part_status_bar_clock);
 
     val key: SettingKey
         get() = SettingKey.secure(setting)

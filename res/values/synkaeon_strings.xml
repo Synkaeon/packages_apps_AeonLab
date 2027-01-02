@@ -2298,6 +2298,11 @@
     <string name="system_style_part_notification_cards">Notification cards</string>
     <string name="system_style_part_heads_up">Heads-up notifications</string>
     <string name="system_style_part_toast">Short messages of apps</string>
+    <string name="system_style_part_status_bar_battery">Battery in the status bar</string>
+    <string name="system_style_part_status_bar_signal">Signal and Wi-Fi icons</string>
+    <string name="system_style_part_status_bar_clock">Clock in the status bar</string>
+    <!-- Summary of the battery look while another battery style is picked below; %1$s is the look -->
+    <string name="status_bar_battery_look_own_summary">%1$s. Not shown, as you picked a battery style</string>
     <!-- State of a part below its name. A ticked part while no style is chosen -->
     <string name="system_style_state_ready">Changes with a style</string>
     <!-- A part that the style set to the stock look, as it has none of its own -->

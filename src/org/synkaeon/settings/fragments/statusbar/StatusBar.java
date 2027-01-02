@@ -121,6 +121,8 @@ public class StatusBar extends TilePageFragment implements
 
     private SecureSettingListPreference mHdCallingIndicator;
 
+    private StatusBarLooks mLooks;
+
     private SystemSettingListPreference mCarrierMode;
     private Preference mCustomCarrierTextPref;
     private String mCustomCarrierText;
@@ -134,6 +136,7 @@ public class StatusBar extends TilePageFragment implements
         final Context context = getContext();
         final PreferenceScreen prefScreen = getPreferenceScreen();
 
+        mLooks = new StatusBarLooks(prefScreen);
         mStatusBarClock = findPreference(STATUS_BAR_CLOCK_STYLE);
 
         // Adjust status bar preferences for RTL
@@ -612,6 +615,8 @@ public class StatusBar extends TilePageFragment implements
     @Override
     public void onResume() {
         super.onResume();
+        // The system style is set on another page.
+        mLooks.update();
         updateClockChipSummary();
         updateHdCallingIndicator();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
