@@ -21,6 +21,7 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
     private val showMode: ListPreference = screen.findPreference(KEY_SHOW_MODE)!!
     private val clock: ListPreference = screen.findPreference(KEY_CLOCK)!!
     private val clockColor: Preference = screen.findPreference(KEY_CLOCK_COLOR)!!
+    private val batterySaver: Preference = screen.findPreference(KEY_BATTERY_SAVER)!!
 
     init {
         if (!config.alwaysOnAvailable()) {
@@ -102,6 +103,7 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
                     user,
                 ) != 0
         showMode.isEnabled = isOn
+        batterySaver.isEnabled = isOn
         showMode.summary = if (isOn) "%s" else context.getString(R.string.aod_is_off)
 
         // Google's clock has its own look there.
@@ -126,6 +128,7 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
         private const val KEY_SHOW_MODE = "doze_always_on_show_mode"
         private const val KEY_CLOCK = "aod_clock_style"
         private const val KEY_CLOCK_COLOR = "aod_clock_color"
+        private const val KEY_BATTERY_SAVER = "doze_always_on_battery_saver"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
@@ -142,6 +145,13 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
         @JvmStatic
         fun nonIndexableKeys(context: Context): List<String> =
             if (AmbientDisplayConfiguration(context).alwaysOnAvailable()) emptyList()
-            else listOf(KEY_CATEGORY, KEY_SHOW_MODE, KEY_CLOCK, KEY_CLOCK_COLOR)
+            else
+                listOf(
+                    KEY_CATEGORY,
+                    KEY_SHOW_MODE,
+                    KEY_CLOCK,
+                    KEY_CLOCK_COLOR,
+                    KEY_BATTERY_SAVER,
+                )
     }
 }

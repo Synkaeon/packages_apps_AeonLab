@@ -2142,6 +2142,8 @@
     <string name="aod_show_mode_lift">10 seconds after lifting the phone</string>
     <string name="aod_show_mode_tap_or_lift">10 seconds after a tap or lifting the phone</string>
     <string name="aod_show_mode_notifications">10 seconds for new notifications</string>
+    <string name="aod_battery_saver_title">Keep with Battery Saver</string>
+    <string name="aod_battery_saver_summary">Do not turn off the always-on display while Battery Saver is on</string>
     <string name="aod_clock_title">Clock</string>
     <string name="aod_clock_same">Same as the lock screen</string>
     <!-- %s is the name of a clock with thin digits -->

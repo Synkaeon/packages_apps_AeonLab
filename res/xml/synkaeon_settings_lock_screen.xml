@@ -196,6 +196,12 @@
             android:summary="@string/aod_clock_color_summary"
             android:defaultValue="false" />
 
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="doze_always_on_battery_saver"
+            android:title="@string/aod_battery_saver_title"
+            android:summary="@string/aod_battery_saver_summary"
+            android:defaultValue="false" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
