@@ -12,13 +12,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:fontFamily="@font/general_sans"
+        android:fontFamily="google-sans-flex"
+        android:fontVariationSettings="'wght' 500, 'wdth' 105"
+        android:textFontWeight="500"
         android:format12Hour="MMM dd, EEE"
         android:format24Hour="MMM dd, EEE"
         android:includeFontPadding="false"
         android:singleLine="true"
         android:textColor="#fefefe"
-        android:textSize="10.5dp" />
+        android:textSize="10.8dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
