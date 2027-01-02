@@ -72,6 +72,7 @@ object AeonLabBackupManager {
         R.xml.liquid_glass_tab_bar_apps,
         R.xml.lock_glymps_settings,
         R.xml.lockscreen_clock_preview_settings,
+        R.xml.lockscreen_shortcut_settings,
         R.xml.media_art_settings,
         R.xml.monet_settings,
         R.xml.network_traffic_settings,
