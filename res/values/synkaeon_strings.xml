@@ -1598,7 +1598,7 @@
     <string name="coloros_experience_lockscreen_glass_title">Lock screen glass</string>
     <string name="coloros_experience_lockscreen_glass_summary">Glass lock icon and shortcuts in the ColorOS style</string>
     <string name="coloros_experience_notification_pile_title">Notification pile</string>
-    <string name="coloros_experience_notification_pile_summary">Notifications that don\'t fit lie as a pile of cards under the last one, with their number, instead of a line of icons. This is for the lock screen and the notification shade. \"Use all ColorOS features\" doesn\'t change it.</string>
+    <string name="coloros_experience_notification_pile_summary">In the shade, the next notification waits under the last one and comes out while you scroll. On the lock screen, the edges of two cards show under the last one, with the number of those that don\'t fit. \"Use all ColorOS features\" doesn\'t change it.</string>
 
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Volume panel style</string>
