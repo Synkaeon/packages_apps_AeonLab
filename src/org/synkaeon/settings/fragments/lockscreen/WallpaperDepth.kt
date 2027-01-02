@@ -24,6 +24,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.os.Handler
+import android.os.Looper
 import android.os.UserHandle
 import android.provider.MediaStore
 import android.provider.Settings
@@ -64,11 +66,28 @@ class WallpaperDepth : SettingsPreferenceFragment(), Preference.OnPreferenceChan
         mClearSubjectPref = findPreference("depth_wallpaper_clear_subject")
         mAutoSubjectPref = findPreference("depth_wallpaper_auto_subject")
 
+        mAutoSubjectPref?.onPreferenceChangeListener = this
+
+        updateClearSubjectState()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Also picks up a switch that was turned on before the service had to run for it
+        context?.let { WallpaperSubjectExtractorService.startIfAuto(it, extractNow = false) }
+        // The service may have changed or removed the subject
         updateClearSubjectState()
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
-        return false
+        if (preference == mAutoSubjectPref && newValue == true) {
+            // The switch is stored after this returns
+            val appContext = requireContext().applicationContext
+            Handler(Looper.getMainLooper()).post {
+                WallpaperSubjectExtractorService.startIfAuto(appContext, extractNow = true)
+            }
+        }
+        return true
     }
 
     override fun getMetricsCategory(): Int {
