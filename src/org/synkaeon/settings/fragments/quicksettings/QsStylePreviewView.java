@@ -34,6 +34,8 @@ import android.view.ViewOutlineProvider;
 
 import com.android.settings.R;
 
+import org.synkaeon.settings.fragments.lockscreen.chargingstyles.OneUiFont;
+
 import java.util.Arrays;
 
 /**
@@ -158,6 +160,8 @@ public class QsStylePreviewView extends View {
     private final Paint mGlow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mFade = new Paint();
     private final TextPaint mText = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final Typeface mOneUiBold;
+    private final Typeface mOneUiRegular;
     private final RectF mRect = new RectF();
     private final Path mPath = new Path();
     private final Drawable[] mIcons = new Drawable[ICONS.length];
@@ -209,6 +213,8 @@ public class QsStylePreviewView extends View {
 
     public QsStylePreviewView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        mOneUiBold = OneUiFont.typeface(context, 600);
+        mOneUiRegular = OneUiFont.typeface(context, 400);
         mDensity = getResources().getDisplayMetrics().density;
         mCardRadius = getResources().getDimension(R.dimen.preview_card_corner_radius);
         mFade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
@@ -809,7 +815,8 @@ public class QsStylePreviewView extends View {
         final float cx = x + h / 2;
         chip(canvas, i, cx, y + h / 2, chipSize / 2, iconSize);
         final float left = cx + chipSize / 2 + 9;
-        label(canvas, label(i), left, y + h / 2 + 5, x + w - left - 12, 14, true, mInk, false);
+        label(canvas, label(i), left, y + h / 2 + 5, x + w - left - 12, mStyle == ONEUI ? 13 : 14,
+                true, mInk, false);
     }
 
     private void chip(Canvas canvas, int i, float cx, float cy, float r, float iconSize) {
@@ -1592,6 +1599,8 @@ public class QsStylePreviewView extends View {
         if (mStyle == HYPEROS && mHyperOsText != null) {
             mText.setTextSize(d(size * 1.03f));
             mText.setTypeface(bold ? mHyperOsTitle : mHyperOsText);
+        } else if (mStyle == ONEUI) {
+            mText.setTypeface(bold ? mOneUiBold : mOneUiRegular);
         } else {
             mText.setTypeface(bold ? MEDIUM : Typeface.DEFAULT);
         }
