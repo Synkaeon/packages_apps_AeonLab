@@ -80,9 +80,12 @@ public class Wallpaper extends SettingsPreferenceFragment
         mDimLvlPref = findPreference("persist.sys.wallpaper.dim_level");
         mDimLvlPref.setOnPreferenceChangeListener(this);
         
-        updateEffectDependencies();
-        updateBlurDependencies();
-        updateDimDependencies();
+        updateEffectDependencies(
+                android.os.SystemProperties.getInt("persist.sys.wallpaper.effect_type", 0));
+        updateBlurDependencies(
+                android.os.SystemProperties.getInt("persist.sys.wallpaper.blur_enabled", 0) > 0);
+        updateDimDependencies(
+                android.os.SystemProperties.getInt("persist.sys.wallpaper.dim_enabled", 0) > 0);
     }
     
     public boolean onPreferenceChange(Preference preference, Object newValue) {
@@ -110,11 +113,12 @@ public class Wallpaper extends SettingsPreferenceFragment
             }
             
             if (preference == mEffectTypePref) {
-                updateEffectDependencies();
+                // The new values are only stored after this returns
+                updateEffectDependencies(Integer.parseInt(newValue.toString()));
             } else if (preference == mBlurWpPref) {
-                updateBlurDependencies();
+                updateBlurDependencies(Integer.parseInt(newValue.toString()) > 0);
             } else if (preference == mDimPref) {
-                updateDimDependencies();
+                updateDimDependencies(Integer.parseInt(newValue.toString()) > 0);
             }
             
             SystemUtils.showSystemUiRestartDialog(getContext());
@@ -123,8 +127,7 @@ public class Wallpaper extends SettingsPreferenceFragment
         return false;
     }
     
-    private void updateEffectDependencies() {
-        int effectType = android.os.SystemProperties.getInt("persist.sys.wallpaper.effect_type", 0);
+    private void updateEffectDependencies(int effectType) {
         mEffectTargetPref.setVisible(effectType > 0);
         mVignettePref.setVisible(effectType == 3);
         mPixelationPref.setVisible(effectType == 4);
@@ -132,14 +135,12 @@ public class Wallpaper extends SettingsPreferenceFragment
         mPosterizePref.setVisible(effectType == 11);
     }
     
-    private void updateBlurDependencies() {
-        int blurEnabled = android.os.SystemProperties.getInt("persist.sys.wallpaper.blur_enabled", 0);
-        mBlurWpStylePref.setVisible(blurEnabled > 0);
+    private void updateBlurDependencies(boolean blurEnabled) {
+        mBlurWpStylePref.setVisible(blurEnabled);
     }
     
-    private void updateDimDependencies() {
-        int dimEnabled = android.os.SystemProperties.getInt("persist.sys.wallpaper.dim_enabled", 0);
-        mDimLvlPref.setVisible(dimEnabled > 0);
+    private void updateDimDependencies(boolean dimEnabled) {
+        mDimLvlPref.setVisible(dimEnabled);
     }
     
     @Override

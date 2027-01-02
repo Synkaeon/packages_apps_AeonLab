@@ -5,6 +5,8 @@
 
 package org.synkaeon.settings.widget
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -12,6 +14,7 @@ import android.graphics.Matrix
 import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.drawable.ColorDrawable
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewOutlineProvider
@@ -37,6 +40,7 @@ class CategoryCardView @JvmOverloads constructor(
     private val matrix = Matrix()
     private val drawn = Path()
     private var shape: Path? = null
+    private var container: ColorDrawable? = null
     private val radius = SpringValue(REST_RADIUS) { invalidateOutline() }
     private val turn = SpringValue(0f) { invalidate() }
     private val pressScale = SpringValue(1f) { scaleX = it; scaleY = it }
@@ -55,8 +59,9 @@ class CategoryCardView @JvmOverloads constructor(
         val surface = context.getColor(ThemeR.color.settingslib_materialColorSurfaceBright)
         // The accents are light colours, so a light surface needs much more of them.
         val night = resources.configuration.isNightModeActive
-        setBackgroundColor(ColorUtils.blendARGB(
+        container = ColorDrawable(ColorUtils.blendARGB(
             surface, accent, if (night) CONTAINER_TINT_NIGHT else CONTAINER_TINT_DAY))
+        background = container
         paint.color = if (night) {
             ColorUtils.setAlphaComponent(accent, SHAPE_ALPHA_NIGHT)
         } else {
@@ -67,8 +72,10 @@ class CategoryCardView @JvmOverloads constructor(
     }
 
     // The preference list gives each row a background, side padding and no clipping. This card is
-    // the whole row and brings its own.
-    override fun setBackgroundResource(resId: Int) = Unit
+    // the whole row and brings its own, also after the highlight of a search result.
+    override fun setBackgroundResource(resId: Int) {
+        container?.let { if (background !== it) background = it }
+    }
 
     override fun setPaddingRelative(start: Int, top: Int, end: Int, bottom: Int) = Unit
 
@@ -122,7 +129,18 @@ internal object EntranceMotion {
             child.translationY = rise
             child.alpha = 0f
             child.animate().translationY(0f).alpha(1f).setInterpolator(CURVE)
-                .setStartDelay(i * STAGGER_MS).setDuration(DURATION_MS).start()
+                .setStartDelay(i * STAGGER_MS).setDuration(DURATION_MS)
+                .setListener(object : AnimatorListenerAdapter() {
+                    // A row that changes meanwhile ends this, and the list only resets its place.
+                    override fun onAnimationCancel(animation: Animator) {
+                        child.alpha = 1f
+                    }
+
+                    override fun onAnimationEnd(animation: Animator) {
+                        child.animate().setListener(null)
+                    }
+                })
+                .start()
         }
     }
 }

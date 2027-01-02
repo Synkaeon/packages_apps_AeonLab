@@ -143,6 +143,7 @@ public class QuickSettings extends TilePageFragment implements
     @Override
     public void onResume() {
         super.onResume();
+        PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
         updatePanelStyleSummary();
         final ShadePanelsPreferenceController shadePanels =
                 new ShadePanelsPreferenceController(getContext(), KEY_SHADE_LAYOUT);
