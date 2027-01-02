@@ -113,6 +113,8 @@ object AeonLabBackupManager {
             Settings.System.STATUS_BAR_CUSTOM_HEADER_POSITION_X,
             Settings.System.STATUS_BAR_CUSTOM_HEADER_POSITION_Y,
             Settings.System.STATUS_BAR_LOGO_STYLE,
+            Settings.System.LOCKSCREEN_SHOW_CUSTOM_CARRIER_TEXT,
+            Settings.System.MEDIA_WAVEFORM_SEEKBAR,
             Settings.System.UDFPS_ANIM_STYLE,
             Settings.System.UDFPS_ICON,
             "qs_remix_style",
@@ -146,6 +148,8 @@ object AeonLabBackupManager {
             Settings.Secure.PER_APPS_DEVICE_SPOOF_ENABLED,
             Settings.Secure.PI_TENSOR_SPOOF,
             Settings.Secure.SPOOF_GAMEPROPS_CONFIG,
+            "status_bar_show_hd_calling",
+            "status_bar_hd_calling_style",
             "cos_experience",
             "cos_media",
             "cos_volume",
@@ -180,6 +184,10 @@ object AeonLabBackupManager {
             "spoof_trickystore_keybox_source",
             "spoof_trickystore_patch",
             "spoof_trickystore_target",
+        ),
+        NS_GLOBAL to setOf(
+            Settings.Global.LOCK_SOUND,
+            Settings.Global.UNLOCK_SOUND,
         ),
         NS_LINEAGE_SYSTEM to setOf(
             LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION,
