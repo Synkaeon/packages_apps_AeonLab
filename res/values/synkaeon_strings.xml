@@ -2224,4 +2224,22 @@
     <!-- Shown when a page has nothing to reset -->
     <string name="reset_nothing_changed">Everything here has its default</string>
     <string name="reset_failed">Some options could not be reset</string>
+
+    <!-- Page with the options that differ from their defaults [CHAR LIMIT=40] -->
+    <string name="changed_options_title">Changed by you</string>
+    <string name="changed_options_summary">Options that differ from their defaults</string>
+    <!-- Menu item that resets every option of the list [CHAR LIMIT=40] -->
+    <string name="changed_options_reset_all">Reset all</string>
+    <!-- Shown in place of the list when nothing was changed -->
+    <string name="changed_options_none">Nothing is changed. Options that you change appear here.</string>
+    <!-- What the list does not have -->
+    <string name="changed_options_footer">Tap an option to open its page. Colors, fonts, icons, the power menu actions and the Spoofing hub are not in this list.</string>
+    <!-- The value of an option now and its default -->
+    <string name="changed_options_value"><xliff:g id="value" example="On">%1$s</xliff:g>, default: <xliff:g id="default" example="Off">%2$s</xliff:g></string>
+    <!-- Stands for a value that only the page of the option can show -->
+    <string name="changed_options_custom">Customized</string>
+    <!-- Stands for the default of an option that has no value of its own -->
+    <string name="changed_options_not_set">not set</string>
+    <!-- Description of the button that resets one option, for screen readers -->
+    <string name="changed_options_reset_one">Reset <xliff:g id="option" example="Battery style">%1$s</xliff:g></string>
 </resources>
