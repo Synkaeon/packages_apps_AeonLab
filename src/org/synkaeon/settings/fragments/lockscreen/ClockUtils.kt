@@ -56,7 +56,13 @@ object ClockUtils {
      *
      * Retired ids: 18 (Text clock, replaced by the Words clock plugin).
      */
-    class ClockDef(val id: Int, val layout: Int, val name: String)
+    class ClockDef(
+        val id: Int,
+        val layout: Int,
+        val name: String,
+        /** It does not grow while there is room for more. */
+        val fixedSize: Boolean = false,
+    )
 
     val CLOCKS: List<ClockDef> = listOf(
         ClockDef(0, R.layout.keyguard_clock_default, "Default Clock"),
@@ -151,6 +157,11 @@ object ClockUtils {
         ClockDef(90, R.layout.keyguard_clock_space_age, "Space age"),
         ClockDef(91, R.layout.keyguard_clock_polyline, "Poly line"),
         ClockDef(92, R.layout.keyguard_clock_oppo, "Big clock"),
+        ClockDef(93, R.layout.keyguard_clock_hyperos_stack, "HyperOS Stacked", fixedSize = true),
+        ClockDef(94, R.layout.keyguard_clock_hyperos_magazine, "HyperOS Magazine", fixedSize = true),
+        ClockDef(95, R.layout.keyguard_clock_hyperos_magazine2, "HyperOS Magazine 2", fixedSize = true),
+        ClockDef(96, R.layout.keyguard_clock_hyperos_frame, "HyperOS Frame", fixedSize = true),
+        ClockDef(97, R.layout.keyguard_clock_hyperos_poster, "HyperOS Poster", fixedSize = true),
     )
 
     /** Position of the clock with this id in [CLOCKS], or -1 for an unknown or retired id. */
