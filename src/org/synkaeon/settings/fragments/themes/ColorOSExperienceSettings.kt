@@ -18,6 +18,7 @@ import com.android.settings.SettingsPreferenceFragment
 class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     private lateinit var master: SwitchPreferenceCompat
+    private lateinit var pile: SwitchPreferenceCompat
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
@@ -33,6 +34,11 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
                 putInt(part.key, if (on) 1 else 0)
                 findPreference<SwitchPreferenceCompat>(part.key)?.isChecked = on
             }
+            true
+        }
+        pile = findPreference(KEY_PILE)!!
+        pile.setOnPreferenceChangeListener { _, newValue ->
+            putInt(KEY_PILE, if (newValue == true) 1 else 0)
             true
         }
         PARTS.forEach { part ->
@@ -55,6 +61,9 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
             findPreference<SwitchPreferenceCompat>(part.key)?.isChecked = readPart(part)
         }
         master.isChecked = PARTS.any { readPart(it) }
+        pile.isChecked =
+            Settings.Secure.getIntForUser(
+                requireContext().contentResolver, KEY_PILE, 0, UserHandle.USER_CURRENT) == 1
     }
 
     // The part if it was set, else the master switch, else off. This is the order SystemUI
@@ -77,6 +86,8 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
     private companion object {
         const val KEY_MASTER = "cos_experience"
+        // Not a part: it changes how notifications are laid out, so it is only on when picked.
+        const val KEY_PILE = "cos_notification_pile"
         const val UNSET = -1
 
 

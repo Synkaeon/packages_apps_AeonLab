@@ -142,6 +142,11 @@ object AeonLabBackupManager {
             Settings.Secure.PI_TENSOR_SPOOF,
             Settings.Secure.SPOOF_GAMEPROPS_CONFIG,
             "cos_experience",
+            "cos_media",
+            "cos_volume",
+            "cos_mobile_icons",
+            "cos_lockscreen_glass",
+            "cos_notification_pile",
             "volume_panel_style",
             // The edited layout of the HyperOS Quick Settings.
             "modular_qs_hyperos_controls",
