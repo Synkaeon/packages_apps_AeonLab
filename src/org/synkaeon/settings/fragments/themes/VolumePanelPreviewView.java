@@ -268,8 +268,8 @@ public class VolumePanelPreviewView extends View {
         final float right = d(CENTER + 21);
         final float top = d(height * (1 - LEVEL));
         final float r = d(21);
-        round(canvas, CENTER - 21, 0, 42, height, 21, mNight ? 0xD9A6A6A9 : 0xD9C9C9CC);
-        final int fill = mNight ? 0xFFE5E5E5 : 0xFFFFFFFF;
+        round(canvas, CENTER - 21, 0, 42, height, 21, 0x80C9C9CC);
+        final int fill = 0xE6FFFFFF;
         mPaint.setColor(Color.BLACK);
         mPaint.setShader(new LinearGradient(0, top, 0, d(height), fill, alpha(fill, .5f),
                 Shader.TileMode.CLAMP));
