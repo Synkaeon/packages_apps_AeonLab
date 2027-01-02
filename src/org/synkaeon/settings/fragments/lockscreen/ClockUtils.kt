@@ -165,6 +165,11 @@ object ClockUtils {
         ClockDef(98, R.layout.keyguard_clock_coloros, "ColorOS", fixedSize = true),
         ClockDef(99, R.layout.keyguard_clock_coloros_stack, "ColorOS Stacked", fixedSize = true),
         ClockDef(100, R.layout.keyguard_clock_coloros_start, "ColorOS Start", fixedSize = true),
+        ClockDef(101, R.layout.keyguard_clock_oneui, "One UI", fixedSize = true),
+        ClockDef(102, R.layout.keyguard_clock_oneui_stack, "One UI Stacked", fixedSize = true),
+        ClockDef(103, R.layout.keyguard_clock_oneui_stretch, "One UI Stretched", fixedSize = true),
+        ClockDef(104, R.layout.keyguard_clock_oneui_typo, "One UI Text", fixedSize = true),
+        ClockDef(105, R.layout.keyguard_clock_oneui_small, "One UI Small", fixedSize = true),
     )
 
     /** Position of the clock with this id in [CLOCKS], or -1 for an unknown or retired id. */
