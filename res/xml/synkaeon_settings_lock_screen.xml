@@ -18,6 +18,31 @@
         settings:searchable="false" />
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="lock_screen_editor_category"
+        android:title="@string/lock_editor_category">
+
+        <!-- One screen with a picture for all of the lock screen -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="lock_screen_editor"
+            android:title="@string/lock_editor_title"
+            android:summary="@string/lock_editor_summary"
+            settings:keywords="@string/keywords_lock_editor">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.android.settings"
+                android:targetClass="org.synkaeon.settings.fragments.lockscreen.editor.LockScreenEditorActivity" />
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
+
+        <!-- The editor in the menu of the lock screen, below the line of Android -->
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="lockscreen_menu_editor"
+            android:title="@string/lock_editor_menu_title"
+            android:summary="@string/lock_editor_menu_summary"
+            android:defaultValue="false" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_clock_category"
         android:title="@string/lock_screen_clock_category">
 
