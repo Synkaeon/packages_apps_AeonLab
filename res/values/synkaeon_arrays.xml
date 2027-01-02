@@ -1667,6 +1667,15 @@
         <item>3</item>
     </string-array>
 
+    <!-- The page adds the clocks -->
+    <string-array name="aod_clock_entries" translatable="false">
+        <item>@string/aod_clock_same</item>
+    </string-array>
+
+    <string-array name="aod_clock_values" translatable="false">
+        <item>-1</item>
+    </string-array>
+
     <!-- The page leaves out what the device cannot do -->
     <string-array name="aod_show_mode_entries" translatable="false">
         <item>@string/aod_show_mode_always</item>

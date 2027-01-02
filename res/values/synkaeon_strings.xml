@@ -2142,6 +2142,13 @@
     <string name="aod_show_mode_lift">10 seconds after lifting the phone</string>
     <string name="aod_show_mode_tap_or_lift">10 seconds after a tap or lifting the phone</string>
     <string name="aod_show_mode_notifications">10 seconds for new notifications</string>
+    <string name="aod_clock_title">Clock</string>
+    <string name="aod_clock_same">Same as the lock screen</string>
+    <!-- %s is the name of a clock with thin digits -->
+    <string name="aod_clock_saves_power">%s (saves power)</string>
+    <string name="aod_clock_needs_style">Choose one of the clock styles for the lock screen first</string>
+    <string name="aod_clock_color_title">Color of the lock screen clock</string>
+    <string name="aod_clock_color_summary">Keep the color, dimmed, instead of white</string>
 
     <!-- How the lock screen shows its notifications -->
     <string name="lockscreen_notification_layout_title">Notification layout</string>

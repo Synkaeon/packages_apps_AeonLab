@@ -10,6 +10,7 @@ import android.hardware.display.AmbientDisplayConfiguration
 import android.os.UserHandle
 import android.provider.Settings
 import androidx.preference.ListPreference
+import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import com.android.settings.R
 
@@ -18,13 +19,27 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
     private val config = AmbientDisplayConfiguration(context)
     private val user = UserHandle.myUserId()
     private val showMode: ListPreference = screen.findPreference(KEY_SHOW_MODE)!!
+    private val clock: ListPreference = screen.findPreference(KEY_CLOCK)!!
+    private val clockColor: Preference = screen.findPreference(KEY_CLOCK_COLOR)!!
 
     init {
         if (!config.alwaysOnAvailable()) {
             screen.removePreferenceRecursively(KEY_CATEGORY)
         } else {
             setUpShowMode()
+            setUpClock()
         }
+    }
+
+    private fun setUpClock() {
+        val clocks = ClockUtils.CLOCKS.filter { it.id != GOOGLE_CLOCK }
+        val names =
+            clocks.map {
+                if (it.id in THIN_ON_AOD) context.getString(R.string.aod_clock_saves_power, it.name)
+                else it.name
+            }
+        clock.entries = (listOf(context.getString(R.string.aod_clock_same)) + names).toTypedArray()
+        clock.entryValues = (listOf(CLOCK_SAME) + clocks.map { it.id.toString() }).toTypedArray()
     }
 
     /** Leaves out what the sensors of the device cannot do. */
@@ -88,6 +103,18 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
                 ) != 0
         showMode.isEnabled = isOn
         showMode.summary = if (isOn) "%s" else context.getString(R.string.aod_is_off)
+
+        // Google's clock has its own look there.
+        val hasOwnClock =
+            Settings.Secure.getIntForUser(
+                context.contentResolver,
+                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+                GOOGLE_CLOCK,
+                user,
+            ) != GOOGLE_CLOCK
+        clock.isEnabled = isOn && hasOwnClock
+        clockColor.isEnabled = isOn && hasOwnClock
+        clock.summary = if (hasOwnClock) "%s" else context.getString(R.string.aod_clock_needs_style)
     }
 
     private fun put(key: String, value: Int) {
@@ -97,16 +124,24 @@ class AodPreferences(private val context: Context, screen: PreferenceScreen) {
     companion object {
         private const val KEY_CATEGORY = "aod_category"
         private const val KEY_SHOW_MODE = "doze_always_on_show_mode"
+        private const val KEY_CLOCK = "aod_clock_style"
+        private const val KEY_CLOCK_COLOR = "aod_clock_color"
 
         // The values of AodShowMode in SystemUI
         private const val MODE_ALWAYS = "0"
         private const val MODE_TAP = "1"
         private const val MODE_NOTIFICATIONS = "2"
 
+        private const val GOOGLE_CLOCK = 0
+        private const val CLOCK_SAME = "-1"
+
+        /** The layouts of these have thinner digits or an outline for the always-on display. */
+        private val THIN_ON_AOD = setOf(45, 84, 85) + (93..105)
+
         /** What the search in Settings must not find on this device. */
         @JvmStatic
         fun nonIndexableKeys(context: Context): List<String> =
             if (AmbientDisplayConfiguration(context).alwaysOnAvailable()) emptyList()
-            else listOf(KEY_CATEGORY, KEY_SHOW_MODE)
+            else listOf(KEY_CATEGORY, KEY_SHOW_MODE, KEY_CLOCK, KEY_CLOCK_COLOR)
     }
 }

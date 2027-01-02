@@ -182,6 +182,20 @@
             android:summary="%s"
             android:defaultValue="0" />
 
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="aod_clock_style"
+            android:title="@string/aod_clock_title"
+            android:entries="@array/aod_clock_entries"
+            android:entryValues="@array/aod_clock_values"
+            android:summary="%s"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="aod_clock_color"
+            android:title="@string/aod_clock_color_title"
+            android:summary="@string/aod_clock_color_summary"
+            android:defaultValue="false" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <!--<org.synkaeon.settings.preferences.SectionPreferenceCategory
