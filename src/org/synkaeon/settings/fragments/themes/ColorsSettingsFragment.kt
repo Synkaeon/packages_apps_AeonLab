@@ -18,6 +18,7 @@ package org.synkaeon.settings.fragments.themes
 
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemProperties
 import android.provider.Settings
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -266,9 +267,35 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 activity?.contentResolver,
                 Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES
             )
-            JSONObject(currentJson ?: "{}")
+            if (currentJson.isNullOrEmpty()) defaultSettings() else JSONObject(currentJson)
         } catch (e: Exception) {
-            JSONObject("{}")
+            JSONObject()
+        }
+    }
+
+    /**
+     * What the system uses while nothing is stored, which can be a fixed color. Without it, the
+     * page would show the wallpaper as the source, and the first change would switch to it.
+     */
+    private fun defaultSettings(): JSONObject {
+        val defaults = resources.getStringArray(com.android.internal.R.array.theming_defaults)
+            .map { it.split('|') }
+            .filter { it.size == 3 }
+            .associateBy { it[0] }
+        val (_, style, source) =
+            defaults[SystemProperties.get("ro.boot.hardware.color")] ?: defaults["*"]
+                ?: return JSONObject()
+        return JSONObject().apply {
+            put("android.theme.customization.theme_style", style)
+            if (source.startsWith("#")) {
+                // The first of several colors is the seed.
+                val hex = source.substringBefore(',').removePrefix("#")
+                put("android.theme.customization.system_palette", hex)
+                put("android.theme.customization.accent_color", hex)
+                put("android.theme.customization.color_source", "preset")
+            } else {
+                put("android.theme.customization.color_source", source)
+            }
         }
     }
 
